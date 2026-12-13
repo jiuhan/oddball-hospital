@@ -99,6 +99,13 @@ body{display:flex;flex-direction:column;min-height:100vh}
 #hall{flex:1;display:flex;flex-direction:column}
 #row{margin-block:auto}
 @media(min-width:821px){#studio#studio{grid-template-columns:minmax(0,1fr) calc(340px * var(--z))}}
+
+.who .sig{white-space:nowrap;font-size:clamp(30px,4.6vw,40px)}
+#row .ch{background:linear-gradient(90deg,rgba(17,52,48,.97),rgba(17,52,48,.85));padding:12px 16px 12px 18px;border-radius:0 6px 6px 0;position:relative;z-index:1}
+footer .lic{flex-basis:100%;order:3;font-size:12.5px;opacity:.8}
+.bdg svg{flex:none;width:52px;height:52px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.bdg{transition:transform .2s}.bdg:not(.no):hover{transform:translateY(-2px) rotate(-1deg)}
+.bdg.no svg{filter:none}
 </style>
 </head>
 <body>
@@ -131,7 +138,7 @@ header .en{color:var(--gold);font-family:"Playfair Display",serif;font-style:ita
   linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
   radial-gradient(ellipse 70% 50% at 50% 0,rgba(255,240,200,.10),transparent 70%),
-  linear-gradient(var(--wall),#123733 74%,var(--red) 74%,var(--red) 74.6%,#0c2724 74.6%,#081d1b)}
+  linear-gradient(var(--wall),#123733 var(--rail,74%),var(--red) var(--rail,74%),var(--red) calc(var(--rail,74%) + 6px),#0c2724 calc(var(--rail,74%) + 6px),#081d1b)}
 #decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .d{position:absolute;opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(12px)}
 .d.on{opacity:1;transform:none}
@@ -190,7 +197,7 @@ footer b{color:var(--gold);font-weight:600}
   <div id="row" tabindex="0"></div>
   <p id="hint" data-t="hint"></p>
 </main>
-<footer><span><span data-t="credit"></span> <b>JIUHAN × Midjourney V9</b></span><span data-t="keys0"></span></footer>
+<footer><span><span data-t="credit"></span> <b>JIUHAN × Midjourney V9</b></span><span class="lic" data-t="lic"></span><span data-t="keys0"></span></footer>
 <div id="toast" role="status"></div>
 <div id="cheat" role="dialog" aria-label="Cheat"></div>
 
@@ -240,15 +247,15 @@ footer b{color:var(--gold);font-weight:600}
     <p class="hi" data-t="dear"></p>
     <p data-t="intro1"></p><p data-t="intro2"></p><p data-t="intro3"></p><p data-t="intro4"></p>
     <div class="sign">
-      <div class="who"><span data-t="regards"></span><span class="sig">Jiu Han</span><i data-t="director"></i></div>
+      <div class="who"><span data-t="regards"></span><span class="sig">Edgar Pentimento</span><i data-t="director"></i></div>
       <svg class="rstamp" viewBox="0 0 200 200" aria-hidden="true">
         <defs><filter id="grunge"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.5"/><feComposite in="SourceGraphic" operator="in"/></filter>
         <path id="ringp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
         <g filter="url(#grunge)" fill="#c0281f" stroke="#c0281f">
           <circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/>
-          <text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="15" letter-spacing="1.5" stroke="none"><textPath href="#ringp">BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦</textPath></text>
+          <text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="15" letter-spacing="1.5" stroke="none"><textPath href="#ringp" id="iRing">BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦</textPath></text>
           <text x="100" y="96" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="24" stroke="none">JIU HAN</text>
-          <text x="100" y="124" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" stroke="none">MỜI · INVITES</text>
+          <text x="100" y="124" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" stroke="none" id="iInv">MỜI · INVITES</text>
         </g>
       </svg>
     </div>
@@ -562,13 +569,13 @@ const END={
  saved:[['Được cứu bởi một bức tranh','Saved by a painting'],[m=>`Quỹ chỉ có ƒ${fmt(m)}, còn thiếu ƒ${fmt(DEBT-m)}. Ban Quản lý đang định khoá cửa thì thẩm định viên nhìn thấy bức hoa hướng dương mà Van Gogh để lại thay viện phí.`,m=>`The fund holds only ƒ${fmt(m)}, ƒ${fmt(DEBT-m)} short. The Board was about to lock the doors when the appraiser spotted the sunflowers Van Gogh left as payment.`],['Giá trị ước tính: nhiều hơn cả toà nhà. Nợ được xoá sạch.','Estimated value: more than the whole building. The debt is cleared.'],['XOÁ NỢ','CLEARED']],
  lost:[['Bảo tàng cho nợ… có lãi','The museum lets you owe… with interest'],[m=>`Quỹ chỉ có ƒ${fmt(m)}, còn thiếu ƒ${fmt(DEBT-m)}. Ban Quản lý cho Bác sĩ nợ sang đêm sau, kèm lãi 20%.`,m=>`The fund holds only ƒ${fmt(m)}, ƒ${fmt(DEBT-m)} short. The Board lets you carry the debt to the next night, with 20% interest.`],['Bài học: bệnh nhân không có tiền đôi khi trả bằng thứ quý hơn tiền, nếu họ hài lòng.','Lesson learned: patients without cash sometimes pay with something worth more, if they are happy.'],['GHI NỢ','IOU']]};
 function endKey(){const m=money();if(m>=RICH)return'rich';if(m>=DEBT)return'ok';const v=st.ops['12'];return v&&v.paid?'saved':'lost'}
-function stampSVG(ring,a,b){return `<svg class="rstamp" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#grunge)" fill="#c0281f" stroke="#c0281f"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#ringp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`}
+function stampSVG(ring,a,b){[ring,a,b]=stampEN(ring,a,b);return `<svg class="rstamp" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#grunge)" fill="#c0281f" stroke="#c0281f"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#ringp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`}
 const RING='BẢO TÀNG ✦ MUSEUM ✦ BAN QUẢN LÝ ✦ THE BOARD ✦';
 function feeOf(i,s){if(NN()>1){const f=Math.round(BASE[i]*Math.pow(1.2,NN()-1)*s/5/10)*10,ins=st.insp===D[i].id;return ins?(s>=4?f*2:0):f}const id=D[i].id,f=Math.round(BASE[i]*(i>=12?1.5:1)*s/5/10)*10;return PAY[id]==='paint'||PAY[id]==='iou'?0:PAY[id]==='hush'?f*2:f}
 const CH=[[0,["Ca 1","Shift 1"],["Ngôi sao","The Celebrities"],["Ai cũng biết mặt. Ai cũng muốn đổi mặt.","Everyone knows their faces. Everyone wants a new one."]],
  [5,["Ca 2","Shift 2"],["Bậc thầy","The Masters"],["Khó tính, nhiều yêu cầu, ít tiền.","Fussy, demanding, short on cash."]],
  [10,["Ca 3","Shift 3"],["Hồ sơ khó","The Tough Cases"],["Đọc kỹ phiếu yêu cầu trước khi cầm dao.","Read the request carefully before you pick up the knife."]]];
-const UI={vi:{t:"Bệnh viện Quái nhân",s:"The Oddball Hospital",wall:"Bức tường Hậu phẫu",sound:"Âm thanh",hint:"Lăn chuột để đi dọc phòng chờ · Bấm vào bệnh nhân để đưa vào phòng mổ",credit:"Chân dung:",keys0:"Phím ← → để đi dọc phòng chờ",
+const UI={vi:{t:"Bệnh viện Quái nhân",s:"The Oddball Hospital",wall:"Bức tường Hậu phẫu",sound:"Âm thanh",hint:"Lăn chuột để đi dọc phòng chờ · Bấm vào bệnh nhân để đưa vào phòng mổ",credit:"Chân dung:",lic:"Code: MIT · Tranh: CC BY-NC 4.0 (ghi tên JIUHAN, phi thương mại) · Âm thanh: tự tổng hợp và Mixkit Free License · Tên và hình danh họa dùng để châm biếm, giáo dục",keys0:"Phím ← → để đi dọc phòng chờ",
 envTo:"Gửi",envName:"Bác sĩ mới nhận việc",envHint:"Bấm vào con dấu sáp để mở thư",lhAddr:"Tầng hầm Bảo tàng · Chỉ mở cửa sau 22:00",dear:"Kính gửi Bác sĩ,",regards:"Trân trọng kính mời,",director:"Giám đốc",intro4:"Mỗi ca làm đẹp, bệnh nhân sẽ trả viện phí bằng đồng Florin (ƒ), nếu họ hài lòng. Cũng có vài người… trả theo kiểu riêng. Làm tốt liên tiếp còn được tiền boa. Ban Giám đốc tạm ứng sẵn ƒ500 để Bác sĩ sắm đồ trong Tủ dụng cụ.",intro1:"Bệnh viện Quái nhân hân hạnh mời Bác sĩ nhận ca trực đêm nay. Bệnh viện chỉ mở cửa sau khi bảo tàng đóng cửa, và phòng chờ đang có 15 bệnh nhân.",intro2:"Họ đã nổi tiếng vài trăm năm và giờ muốn… đẹp hơn một chút. Họ được xếp theo 4 cấp độ, từ dễ đến Boss: Bác sĩ phải làm họ hài lòng mới được lên cấp. Mỗi người cầm một phiếu yêu cầu. Có người muốn to ra, có người muốn nhỏ lại, có người tuyệt đối cấm đụng vào.",intro3:"Nhiệm vụ của Bác sĩ: đọc phiếu, cầm dao (là con chuột), làm họ đẹp lên trước 6 giờ sáng. Đồng hồ chỉ chạy khi Bác sĩ đang ở trong phòng mổ.",start:"Nhận ca trực",
 back:"← Phòng chờ",reqL:"Phiếu yêu cầu",toolsL:"Dụng cụ mổ",size:"Cỡ dao",str:"Lực tay",zoneB:"Vùng mổ",undo:"Hoàn tác",reset:"Làm lại",rand:"Ngẫu hứng",live:"Sống dậy",cmp:"Giữ để so sánh",finish:"Hoàn tất làm đẹp",prevP:"← Ca trước",nextP:"Ca sau →",
 keys:"Phím tắt: 1–6 đổi dụng cụ · [ ] cỡ dao · Ctrl+Z hoàn tác · giữ Space để so sánh · Esc về phòng chờ. Phồng, hóp, xoắn: giữ chuột càng lâu càng mạnh.",
@@ -580,7 +587,7 @@ mirror:n=>`${n} đang tự soi gương trước ca mổ.`,swap:(n,j)=>`${j} ng�
 newsL:"Tin khẩn từ Bảo tàng",news:"Sáng nay, 15 bức chân dung trong kho bảo tàng bỗng có khuôn mặt mới. Camera an ninh chỉ ghi lại được một chữ ký ở góc tranh: JIUHAN × MIDJOURNEY V9.",left:k=>`Còn ${k} bệnh nhân trong phòng chờ. Bảo tàng sắp mở cửa, nhanh tay lên bác sĩ!`,none:"Chưa có ca nào. Bức tường đang trống trơn.",
 ranks:[["Bác sĩ Phục Hưng","Bàn tay vàng, xứng đáng được vẽ lên trần nhà thờ."],["Bác sĩ Ấn tượng","Nhìn từ xa thì rất ổn."],["Bác sĩ Lập thể","Bệnh nhân không chắc mặt mình đang quay về hướng nào."],["Bác sĩ Siêu thực","Dao mổ của bạn đang… tan chảy."]],
 redoQ:"Mổ lại từ đầu cho cả 15 bệnh nhân?",saved:"Đã tải ảnh.",noSave:"Không tải được ảnh ở đây.",fileWall:"Giay-chung-nhan-Bac-si-Quai-di.jpg"},
-en:{t:"The Oddball Hospital",s:"Bệnh viện Quái nhân",wall:"Post-op Wall",sound:"Sound",hint:"Scroll to walk the waiting room · Click a patient to take them into surgery",credit:"Portraits:",keys0:"Use ← → to walk the waiting room",
+en:{t:"The Oddball Hospital",s:"Bệnh viện Quái nhân",wall:"Post-op Wall",sound:"Sound",hint:"Scroll to walk the waiting room · Click a patient to take them into surgery",credit:"Portraits:",lic:"Code: MIT · Artwork: CC BY-NC 4.0 (credit JIUHAN, non-commercial) · Sounds: synthesized and Mixkit Free License · Painters' names and likenesses used for parody and education",keys0:"Use ← → to walk the waiting room",
 envTo:"To",envName:"Our newly appointed Doctor",envHint:"Click the wax seal to open the letter",lhAddr:"Museum basement · Open only after 10 pm",dear:"Dear Doctor,",regards:"With warm invitation,",director:"Director",intro4:"For every makeover, patients pay a fee in Florins (ƒ), if they are happy. A few of them… pay in their own way. Good streaks earn tips. The Director has advanced you ƒ500 to spend in the Supply Cabinet.",intro1:"The Oddball Hospital is delighted to invite you to tonight's shift. The hospital only opens after the museum closes, and 15 patients are already waiting.",intro2:"They've been famous for centuries and now they'd like to look… a little better. They are sorted into 4 levels, from easy to Boss: keep them happy to level up. Each one holds a request form. Some want bigger, some want smaller, and some forbid you to touch certain things.",intro3:"Your job: read the form, pick up the scalpel (your mouse), and make them beautiful before 6 am. The clock only runs while you are in the operating room.",start:"Start my shift",
 back:"← Waiting room",reqL:"Request form",toolsL:"Instruments",size:"Blade size",str:"Pressure",zoneB:"Target zone",undo:"Undo",reset:"Reset",rand:"Random",live:"Come alive",cmp:"Hold to compare",finish:"Finish makeover",prevP:"← Previous",nextP:"Next →",
 keys:"Shortcuts: 1–6 switch tools · [ ] blade size · Ctrl+Z undo · hold Space to compare · Esc back. Bloat, pucker and twirl get stronger the longer you hold.",
@@ -612,7 +619,7 @@ function renderRow(){
   <button class="frame" aria-label="${esc(p.n)}"><div class="mat"><img src="${srcOf(i)}" alt="${esc(p.n)}" loading="${i<4?"eager":"lazy"}" style="animation-delay:-${(i*1.7)%6}s"></div><div class="lockm"><span><b>Level ${lvOf(i)+1}</b>${L().lvLock(lvOf(i)+1)}</span></div><div class="stamp">${L().op}<span class="stars">${o?starStr(o.s):""}</span></div></button>
   <div class="plaque"><h3>${esc(p.n)}</h3><div>${p.y} · ${li(p.mv)}</div></div>
   <div class="clip"><b>${L().reqL}</b><q>${nn>1?reqText(p.id):un?li(p.r):L().sealed}</q><div class="f">${nn>1?reqTip(p.id):un?li(p.f):"· · ·"}</div></div></article>`}).join('');
- arts=[...row.querySelectorAll('.art')];arts.forEach(a=>io.observe(a));req();renderLv()}
+ arts=[...row.querySelectorAll('.art')];arts.forEach(a=>io.observe(a));req();renderLv();requestAnimationFrame(()=>typeof placeRail==='function'&&placeRail())}
 let arts=[];
 const earned=()=>Object.values(st.ops).reduce((s,o)=>s+(o.fee||0)+(o.tip||0),0);
 const fines=()=>Object.values(st.ops).reduce((s,o)=>s+(o.fine||0),0);
@@ -620,7 +627,7 @@ const money=()=>earned()+(st.adv??500)+(st.bonus||0)-(st.spent||0)-fines();
 const fineOf=i=>Math.round(BASE[i]*(NN()>1?Math.pow(1.2,NN()-1):(i>=12?1.5:1))*.3/10)*10;
 function renderProg(){const tc=$('#testChip');if(tc)tc.hidden=!st.cheat;const bn=$('#bNN');if(bn){const S=st.settle;bn.hidden=!(st.ended&&S);if(S)bn.textContent=S.bank?L().restart:L().nextNight(S.n+1)}if(typeof renderLv==='function')renderLv();const v=Object.values(st.ops);const a=v.length?(v.reduce((s,o)=>s+o.s,0)/v.length).toFixed(1):0;const due=dueNow();$('#prog').innerHTML=L().prog(v.length,a,money())+(st.debt?` · ${L().debtBar} <span class="bar${money()>=due?' full':''}"><i style="width:${Math.min(100,money()/due*100)}%"></i></span>`:'')}
 function renderDecor(){const m=earned();DEC.forEach(d=>document.querySelectorAll('.'+d[1]).forEach(e=>e.classList.toggle('on',m>=d[0])))}
-function applyLang(){document.documentElement.lang=lang;$('#lhT').textContent=L().t;const dd=new Date();$('#lDate').textContent=dd.toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#hT').textContent=L().t;$('#hS').textContent=L().s;
+function applyLang(){const ir=$('#iRing'),iv=$('#iInv');if(ir){ir.textContent=lang==='en'?'THE ODDBALL HOSPITAL ✦ THE ODDBALL HOSPITAL ✦':'BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦';iv.textContent=lang==='en'?'INVITES':'MỜI · INVITES'}document.documentElement.lang=lang;$('#lhT').textContent=L().t;const dd=new Date();$('#lDate').textContent=dd.toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#hT').textContent=L().t;$('#hS').textContent=L().s;
  document.querySelectorAll('[data-t]').forEach(e=>{const v=L()[e.dataset.t];if(typeof v==="string")e.textContent=v});
  $('#bLang').textContent=lang==="vi"?"EN":"VI";$('#iLang').textContent=lang==="vi"?"English":"Tiếng Việt";
  renderTools();renderRow();renderProg();renderDecor();const dt=new Date().toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#dDate').textContent=dt;$('#eDate').textContent=dt;$('#dStamp').innerHTML=stampSVG(RING,'QUÁ HẠN','OVERDUE');if($('#dawn').classList.contains('on'))openDawn();renderClock();updZoneBtn();if($('#shop').classList.contains('on'))renderShop();if(cur>=0)fillSide();if($('#wall').classList.contains('on'))openWall()}
@@ -875,7 +882,8 @@ addEventListener('keyup',e=>{if(e.code==='Space')cmp=false});
 
 /* ============ EXPORTS ============ */
 const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
-function stampData(ring,a,b){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><g fill="#c0281f" stroke="#c0281f" opacity=".9"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#rp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`;
+function stampEN(ring,a,b){if(lang!=='en')return[ring,a,b];const p=ring.split('✦').map(t=>t.trim()).filter(Boolean),e=p.filter((t,i)=>i%2===1);let r='';while(r.length<ring.length-4)r+=e.join(' ✦ ')+' ✦ ';return[r,b,'✦ ✦ ✦']}
+function stampData(ring,a,b){[ring,a,b]=stampEN(ring,a,b);const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><g fill="#c0281f" stroke="#c0281f" opacity=".9"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#rp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 function wrap(x,t,cx,y,maxW,lh){const w=t.split(' ');let line='',out=[];w.forEach(word=>{const tt=line?line+' '+word:word;if(x.measureText(tt).width>maxW&&line){out.push(line);line=word}else line=tt});if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,cx,y+k*lh));return out.length}
 const FS='"Playfair Display",Georgia,serif',FB='"Be Vietnam Pro",Arial,sans-serif',FH='"Dancing Script",cursive';
@@ -907,7 +915,7 @@ async function certCanvas(){const W=1600,H=1130,c=document.createElement('canvas
  const ims=await Promise.all(D.map((p,i)=>loadImg(srcOf(i))));const tw=78,th=Math.round(tw*AR),gap=8,tot=15*tw+14*gap,x0=(W-tot)/2,ty=700;
  ims.forEach((im,i)=>{const xx=x0+i*(tw+gap);x.fillStyle='#d4a84b';x.fillRect(xx-3,ty-3,tw+6,th+6);if(im){x.save();if(!st.ops[D[i].id])x.filter='grayscale(1) brightness(.45)';x.drawImage(im,xx,ty,tw,th);x.restore()}});
  const yb=ty+th+120;x.textAlign='left';x.fillStyle='#3a3226';x.font=`500 22px ${FB}`;x.fillText(new Date().toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'}),150,yb);x.fillRect(150,yb-34,300,1.5);
- x.textAlign='right';x.fillStyle='#1f2a5a';x.font=`700 60px ${FH}`;x.fillText('Jiu Han',W-150,yb-40);x.fillStyle='#3a3226';x.font=`500 22px ${FB}`;x.fillText(L().certSign,W-150,yb);
+ x.textAlign='right';x.fillStyle='#1f2a5a';x.font=`700 60px ${FH}`;x.fillText('Edgar Pentimento',W-150,yb-40);x.fillStyle='#3a3226';x.font=`500 22px ${FB}`;x.fillText(L().certSign,W-150,yb);
  const stp=await loadImg(stampData('BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦','CHỨNG NHẬN','CERTIFIED'));if(stp){x.save();x.translate(W/2,yb-6);x.rotate(-.18);x.drawImage(stp,-105,-105,210,210);x.restore()}
  if(st.cheat){const ts=await loadImg(stampData('CHẾ ĐỘ THỬ ✦ TEST MODE ✦ CHẾ ĐỘ THỬ ✦','BẢN THỬ','TEST'));if(ts){x.save();x.translate(250,250);x.rotate(-.3);x.drawImage(ts,-110,-110,220,220);x.restore()}}
  x.textAlign='center';x.fillStyle='#8a7a5a';x.font=`500 17px ${FB}`;x.fillText('JIUHAN × MIDJOURNEY V9',W/2,H-84);
@@ -997,6 +1005,35 @@ function openNightL(){const n=NN();$('#nT').textContent=L().nightT(n);$('#n1').t
  $('#nightL').classList.add('on');play('clock-22',.6);setTimeout(()=>play('stamp',.8),800);if(n>=3)award('night3');if(n>=7)award('night7')}
 $('#nGo').onclick=()=>{$('#nightL').classList.remove('on');if(mut('dark'))play('power-off',.7);if(mut('insp'))setTimeout(()=>play('knock',.8),400)};
 function badgesNight(S){if(S.n>1&&S.paid&&S.d)award('debtfree')}
+
+/* ============ BADGE ART ============ */
+const BSH={circle:'<circle cx="24" cy="24" r="21"/>',shield:'<path d="M24 3l18 6v13c0 12-8 19-18 23C14 41 6 34 6 22V9z"/>',hex:'<path d="M24 2l19 11v22L24 46 5 35V13z"/>',diamond:'<path d="M24 1l23 23-23 23L1 24z"/>',square:'<rect x="4" y="4" width="40" height="40" rx="10"/>',
+ sun:'<path d="'+Array.from({length:24},(_,k)=>{const a=k*Math.PI/12,r=k%2?18:23;return(k?'L':'M')+(24+r*Math.sin(a)).toFixed(1)+' '+(24-r*Math.cos(a)).toFixed(1)}).join('')+'z"/>',
+ rosette:'<path d="M15 34l-5 13 7-3 4 6 3-13zM33 34l5 13-7-3-4 6-3-13z" opacity=".85"/><circle cx="24" cy="21" r="19"/>'};
+const BIC={
+ first:['circle','#e2483d','#8f1d17','<path d="M13 35l15-15 5 5-15 15H13z" fill="#fff"/><path d="M28 20l7-7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+ cubist:['diamond','#5b8def','#22408f','<path d="M24 13l10 6v11l-10 6-10-6V19z" fill="#fff" opacity=".25"/><path d="M24 13l10 6v11l-10 6-10-6V19zM14 19l10 6 10-6M24 25v11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>'],
+ brow:['circle','#c58a4a','#6b3f17','<path d="M12 19q12-9 24 0" fill="none" stroke="#3a2210" stroke-width="4" stroke-linecap="round"/><path d="M14 29q10-8 20 0q-10 8-20 0z" fill="#fff"/><circle cx="24" cy="29" r="3.5" fill="#3a2210"/>'],
+ hush:['square','#4b4f5c','#1c1e25','<path d="M12 24q12 9 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 28l-2 4M24 30v5M32 28l2 4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M19 15h10" stroke="#e2483d" stroke-width="3" stroke-linecap="round"/>'],
+ noundo:['hex','#7a4bd1','#38207a','<path d="M18 21h11a7 7 0 010 14h-7M18 21l5-5M18 21l5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12l24 24" stroke="#ffd24a" stroke-width="3.5" stroke-linecap="round"/>'],
+ speed:['sun','#ffd24a','#d48a00','<path d="M27 9L14 27h9l-3 12 14-19h-9z" fill="#fff" stroke="#8a5600" stroke-width="1.5" stroke-linejoin="round"/>'],
+ streak:['shield','#ff7a3d','#a8320c','<path d="M24 9c6 7 10 11 10 18a10 10 0 01-20 0c0-4 2-7 4-9 0 4 2 6 4 6 0-6-1-10 2-15z" fill="#ffe08a"/><path d="M24 24c3 3 4 5 4 7a4 4 0 01-8 0c0-2 2-4 4-7z" fill="#fff"/>'],
+ shop:['square','#2e8b7a','#0f4a40','<rect x="14" y="12" width="20" height="25" rx="2" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M24 12v25M21 23v4M27 23v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M12 39h24" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>'],
+ frugal:['circle','#9bb0ad','#4a5f5c','<circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="3"/><text x="24" y="30" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="900" font-size="17" fill="#fff">ƒ</text><path d="M13 35l22-22" stroke="#e2483d" stroke-width="3.5" stroke-linecap="round"/>'],
+ marathon:['hex','#28345e','#0d1330','<path d="M29 11a13 13 0 100 26 11 11 0 010-26z" fill="#ffe7a3"/><circle cx="14" cy="14" r="1.5" fill="#fff"/><circle cx="36" cy="34" r="1.2" fill="#fff"/><circle cx="35" cy="13" r="1" fill="#fff"/>'],
+ sunflower:['rosette','#f2b705','#9a6b00',Array.from({length:10},(_,k)=>`<ellipse cx="24" cy="11" rx="3.2" ry="6" fill="#ffe14d" transform="rotate(${k*36} 24 21)"/>`).join('')+'<circle cx="24" cy="21" r="6.5" fill="#5a3410"/>'],
+ owner:['shield','#d4a84b','#6d4a14','<path d="M11 20l13-8 13 8z" fill="#fff"/><path d="M14 22v11M20 22v11M28 22v11M34 22v11" stroke="#fff" stroke-width="3"/><path d="M10 36h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+ lv4:['rosette','#c0281f','#6a0f0a','<path d="M12 29l3-13 6 6 3-9 3 9 6-6 3 13z" fill="#ffd24a" stroke="#8a5600" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 31h24" stroke="#ffd24a" stroke-width="3" stroke-linecap="round"/>'],
+ boss:['diamond','#1c1c1c','#000','<path d="M14 23a10 10 0 1120 0v5h-3v5H17v-5h-3z" fill="#f1efe6"/><circle cx="20" cy="23" r="3" fill="#1c1c1c"/><circle cx="28" cy="23" r="3" fill="#1c1c1c"/><path d="M21 33v-3M24 33v-3M27 33v-3" stroke="#1c1c1c" stroke-width="1.5"/>'],
+ night3:['circle','#3b5bdb','#16267a','<circle cx="18" cy="23" r="6" fill="#fff"/><circle cx="30" cy="23" r="6" fill="#fff"/><circle cx="18" cy="23" r="2.6" fill="#16267a"/><circle cx="30" cy="23" r="2.6" fill="#16267a"/><path d="M22 30l2 4 2-4z" fill="#ffd24a"/><path d="M12 15l4 3M36 15l-4 3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'],
+ night7:['sun','#ff4fb8','#8a1662','<path d="M9 25h7l3-8 5 16 4-12 3 4h8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'],
+ debtfree:['shield','#3fae5a','#155c26','<path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>']};
+function badgeSVG(id,has){const b=BIC[id]||['circle','#d4a84b','#6d4a14',''];const g='bg'+id;
+ const fill=has?`url(#${g})`:'#2b4a46';
+ return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b[1]}"/><stop offset="1" stop-color="${b[2]}"/></linearGradient></defs><g fill="${fill}" stroke="${has?'rgba(255,255,255,.35)':'#3d615c'}" stroke-width="1.5">${BSH[b[0]]}</g>${has?`<g>${b[3]}</g>`:'<path d="M19 23v-3a5 5 0 0110 0v3M17 23h14v11H17z" fill="none" stroke="#5d7d78" stroke-width="2.5" stroke-linejoin="round"/>'}</svg>`}
+/* ============ WALL RAIL ============ */
+function placeRail(){const h=$('#hall'),f=row&&row.querySelector('.art:not([hidden]) .frame');if(!h||!f)return;const y=f.getBoundingClientRect().bottom-h.getBoundingClientRect().top;if(y>0)h.style.setProperty('--rail',Math.round(y-Math.min(40,f.offsetHeight*.08))+'px')}
+addEventListener('resize',()=>requestAnimationFrame(placeRail));addEventListener('load',placeRail);setInterval(placeRail,1500);
 
 /* ============ CHEATS ============ */
 const CHT={freeze:false,metrics:false,force:0};
@@ -1174,7 +1211,7 @@ function award(id){if(st.badges.includes(id))return;play('badge',.6);st.badges.p
 function badgesCase(c){award('first');const id=c.p.id;if(id==='13'&&c.s===5)award('cubist');if(id==='15'&&c.good)award('brow');if(id==='06'&&c.good)award('hush');
  if(c.s===5&&!usedUndo)award('noundo');if(c.s>=4&&c.dur<15)award('speed');if((st.combo||0)>=5)award('streak');if([12,13,14].every(k=>(st.ops[D[k].id]||{}).s>=4))award('boss')}
 function badgesEnd(k,n){if(k==='rich')award('owner');if(k==='saved')award('sunflower');if(!st.bought)award('frugal');if(n===TOT()&&(st.clk||0)<480)award('marathon')}
-function renderBadges(){$('#wBadges').innerHTML=BADGES.map(b=>{const has=st.badges.includes(b[0]);return `<div class="bdg${has?'':' no'}"><i></i><div><b>${li(b[1])}</b>${li(b[2])}</div></div>`}).join('')}
+function renderBadges(){$('#wBadges').innerHTML=BADGES.map(b=>{const has=st.badges.includes(b[0]);return `<div class="bdg${has?'':' no'}">${badgeSVG(b[0],has)}<div><b>${li(b[1])}</b>${li(b[2])}</div></div>`}).join('')}
 function newShift(){const b=st.badges,dn=st.docName;st={lang,night:1,owed:0,docName:dn,ops:{},badges:b,inv:{},spent:0,clk:0,combo:0,adv:500,lvl:0,bonus:0,box:{}};store={};cur=-1;tool=0;save();applyLang();row.scrollLeft=0}
 
 /* leaderboard */
