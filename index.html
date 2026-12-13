@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bệnh viện Quái nhân · The Oddball Hospital</title>
+<meta name="claude:search" content="Trò chơi bệnh viện thẩm mỹ hài hước, song ngữ Việt và Anh: 15 danh họa biếm họa như Van Gogh, Dalí, Frida Kahlo, Picasso ngồi trong phòng chờ, mỗi người cầm một phiếu yêu cầu sửa mặt. Người chơi làm bác sĩ, dùng công cụ bóp méo kiểu liquify (đẩy, phồng, hóp, xoắn) để mổ đúng chỗ, nhận đánh giá sao và lời phản hồi của bệnh nhân. Cuối ca là bức tường hậu phẫu với danh hiệu bác sĩ và ảnh tổng kết để tải về.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b2421;--wall:#16403b;--ink:#f1efe6;--dim:#b9cdc6;--gold:#d4a84b;--red:#e2483d;--paper:#f3ede0;--pink:#1b1d1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2f6a62;background:#0f302c;font-size:14px;font-weight:500}
+.pill:hover{border-color:var(--gold)}.pill[aria-pressed=true]{background:var(--gold);color:#10201d;border-color:var(--gold)}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #2f6a62;background:#0f302c;font-size:15px;font-weight:500}
+.btn:hover{border-color:var(--gold)}.btn.main{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.stars{color:var(--gold);letter-spacing:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#0f302c;border:1px solid #2f6a62;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.chip small{font-weight:500;color:var(--dim)}
+.chip.warn{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1s infinite}.chip.warn small{color:#fff}
+.chip.combo{background:var(--gold);color:#10201d;border-color:var(--gold)}
+@keyframes pulse{50%{opacity:.6}}
+#lvbar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px clamp(16px,4vw,48px) 0}
+.lv{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;background:#0f302c;border:1px solid #2f6a62;border-radius:8px;padding:8px 12px 12px;display:flex;flex-direction:column;gap:1px;min-height:44px}
+.lv small{color:var(--gold);font-weight:700;font-size:12.5px}.lv b{font-family:"Playfair Display",serif;font-size:17px;line-height:1.2}.lv span{font-size:12.5px;color:var(--dim);line-height:1.35}
+.lv i{position:absolute;left:0;bottom:0;height:4px;background:var(--gold)}
+.lv.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lv.dn i{background:#5fe0a8}.lv.lk{opacity:.6;border-style:dashed}
+.lv:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:700px){#lvbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.art.locked .frame img{filter:grayscale(1) blur(5px) brightness(.4);animation:none}
+.lockm{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--ink);font-weight:700;font-size:14px;padding:18px;z-index:3;line-height:1.4}
+.lockm b{display:block;font:900 22px "Playfair Display",serif;color:var(--gold);margin-bottom:4px}
+.art.locked .lockm{display:grid}.art.locked .clip q{filter:blur(4px);user-select:none}
+#lvup .letter{text-align:center}
+#lvup h2{font-size:clamp(34px,5vw,48px);color:#a3332a}
+.box{all:unset;cursor:pointer;display:block;margin:34px auto 14px;width:120px;height:110px;position:relative;transition:transform .2s}
+.box:hover{transform:rotate(-4deg) scale(1.05)}.box:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.box:disabled{cursor:default;transform:none}
+.box .bx{position:absolute;left:10px;right:10px;bottom:0;height:70px;background:linear-gradient(90deg,#b02634 44%,#d4a84b 44% 56%,#b02634 56%);border-radius:4px}
+.box .lid{position:absolute;left:0;right:0;top:12px;height:28px;background:linear-gradient(90deg,#c9303f 44%,#e8c56a 44% 56%,#c9303f 56%);border-radius:4px;transition:transform .5s}
+.box.open .lid{transform:translateY(-26px) rotate(-18deg)}
+.rew{font:700 20px "Playfair Display",serif;color:#1f6b3a;min-height:1.4em}
+#confetti{position:fixed;inset:0;z-index:95;pointer-events:none;display:none}
+.mini{all:unset;cursor:pointer;margin-top:4px;font-size:12px;font-weight:600;color:var(--gold);border:1px solid #2f6a62;border-radius:999px;padding:3px 10px;min-height:24px}
+.mini:hover{border-color:var(--gold)}
+#wCert{display:block;width:100%;max-width:860px;margin:6px auto 18px;border-radius:4px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#cam{flex-direction:column;gap:16px;text-align:center;overflow:auto}
+#cam .pre{display:flex;flex-direction:column;align-items:center;gap:16px}
+.shot{all:unset;cursor:pointer;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9eee9 40%,#9aa7a2);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.15),0 20px 60px rgba(0,0,0,.6);animation:bob 1.6s ease-in-out infinite;transition:transform .15s}
+.shot:hover{transform:scale(1.06)}.shot:active{transform:scale(.94)}.shot:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.shot svg{width:72px;height:72px}
+@keyframes bob{50%{box-shadow:0 0 0 22px rgba(255,255,255,.06),0 20px 60px rgba(0,0,0,.6)}}
+#cam .lab{font:700 clamp(22px,3vw,30px) "Playfair Display",serif}
+#cam .skip{all:unset;cursor:pointer;color:var(--dim);font-size:14px;text-decoration:underline;padding:8px}
+#cam .pic{display:none;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+#cam.shot-done .pic{display:flex}#cam.shot-done .pre{display:none}
+#cam .pic img{max-width:min(880px,92vw);max-height:68vh;border-radius:4px;box-shadow:0 24px 70px #000;animation:develop 1.2s ease-out}
+@keyframes develop{from{filter:brightness(2.2) blur(6px) saturate(0)}to{filter:none}}
+#cam .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#cam .note{color:var(--dim);font-size:13.5px;margin:0}
+#flash{position:fixed;inset:0;background:#fff;z-index:120;pointer-events:none;opacity:0}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 4px}
+.nm span{color:var(--dim);font-size:14px;font-weight:500}
+.nm input{flex:1 1 220px;min-height:44px;font:16px "Be Vietnam Pro",sans-serif;background:#0f302c;border:1px solid #2f6a62;border-radius:8px;color:var(--ink);padding:0 14px}
+.nm input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.zn{position:absolute;pointer-events:none;border:2px dashed var(--gold);border-radius:6px}
+.zn span{position:absolute;top:-24px;left:0;font-size:12px;font-weight:700;background:var(--gold);color:#10201d;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.zn.no{border-color:#5fe0a8}.zn.no span{background:#5fe0a8}
+#dark{position:absolute;inset:0;pointer-events:none;z-index:2;display:none;background:radial-gradient(circle at var(--dx,50%) var(--dy,50%),transparent 0,transparent 90px,rgba(0,0,0,.94) 190px)}
+.insp{position:absolute;top:-10px;left:-12px;z-index:4;background:#1b1d1a;color:#ffd36b;border:2px solid #ffd36b;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;transform:rotate(-6deg)}
+.mutl{margin:6px 0 0;padding-left:20px}
+#cheat{position:fixed;left:12px;bottom:12px;z-index:110;width:min(360px,calc(100vw - 24px));max-height:78vh;overflow:auto;background:#06110f;border:2px solid #ff4fb8;border-radius:10px;padding:12px 14px;font:13px/1.4 "Be Vietnam Pro",sans-serif;color:#f1efe6;box-shadow:0 12px 40px #000;display:none}
+#cheat.on{display:block}
+#cheat h4{margin:10px 0 6px;font-size:12px;color:#ff9fdc;font-weight:700}
+#cheat h3{margin:0;font:900 18px "Playfair Display",serif;color:#ff9fdc;display:flex;justify-content:space-between;align-items:center}
+#cheat .r{display:flex;flex-wrap:wrap;gap:5px}
+#cheat button,#cheat select,#cheat input{font:inherit;font-size:12.5px;min-height:30px;padding:0 9px;border-radius:6px;border:1px solid #3a5a56;background:#0f302c;color:#f1efe6;cursor:pointer}
+#cheat input{width:84px;cursor:text}#cheat button:hover{border-color:#ff4fb8}
+#cheat button[aria-pressed=true]{background:#ff4fb8;color:#10201d;border-color:#ff4fb8}
+#cheat .note{color:#9cb3ad;font-size:12px;margin:6px 0 0}
+#mDbg{display:block;width:100%;text-align:right;font:12px/1.3 ui-monospace,monospace;color:#ffd6f1;background:rgba(6,17,15,.85);padding:4px 8px;border-radius:6px;white-space:pre-wrap}
+.chip.test{background:#ff4fb8;color:#10201d;border-color:#ff4fb8}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px clamp(16px,4vw,48px);background:#071b19;border-bottom:3px solid var(--red);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:14px}
+.cross{width:46px;height:46px;flex:none;background:var(--red);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+header h1{font-size:clamp(26px,4.2vw,44px);font-weight:900}
+header .en{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(15px,2vw,20px);margin-top:2px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#prog{font-size:14px;color:var(--dim);padding-right:6px}
+#prog b{color:var(--ink)}
+.bar{display:inline-block;vertical-align:middle;width:90px;height:8px;border-radius:4px;background:#22433f;margin-left:6px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;background:var(--gold)}.bar.full i{background:#5fe0a8}
+</style>
+<header>
+  <div class="brand"><div class="cross"></div><div><h1 id="hT"></h1><div class="en" id="hS"></div></div></div>
+  <div class="ctl">
+    <span class="chip test" id="testChip" hidden>TEST</span><span class="chip combo" id="lvchip"></span><span class="chip" id="clock"></span><span class="chip combo" id="combo" hidden></span><span id="prog"></span>
+    <button class="pill" id="bPrev" aria-label="←">←</button>
+    <button class="pill" id="bNext" aria-label="→">→</button>
+    <button class="pill" id="bNN" style="background:var(--red);border-color:var(--red);color:#fff;font-weight:700" hidden></button><button class="pill" id="bShop" data-t="shop"></button><button class="pill" id="bWall" data-t="wall"></button>
+    <button class="pill" id="bSound" aria-pressed="true" data-t="sound"></button><button class="pill" id="bMusic" aria-pressed="false" data-t="music"></button>
+    <button class="pill" id="bLang" aria-label="Language">EN</button>
+  </div>
+</header>
+
+<style>
+#hall{position:relative;background:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/52px 52px,
+  radial-gradient(ellipse 70% 50% at 50% 0,rgba(255,240,200,.10),transparent 70%),
+  linear-gradient(var(--wall),#123733 74%,var(--red) 74%,var(--red) 74.6%,#0c2724 74.6%,#081d1b)}
+#decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.d{position:absolute;opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(12px)}
+.d.on{opacity:1;transform:none}
+.d-plant{width:clamp(70px,8vw,110px);bottom:34px}.d-plant.l{left:6px}.d-plant.r{right:6px}
+.d-chand{z-index:2;width:110px;top:84px;left:calc(50% - 55px);filter:drop-shadow(0 0 18px rgba(255,220,140,.6))}
+.d-tank{width:clamp(110px,12vw,170px);aspect-ratio:1.5;bottom:40px;right:clamp(80px,9vw,130px);background:linear-gradient(#5fb4d6cc,#1d6f93dd);border:4px solid #c9d6d2;border-top-width:8px;border-radius:4px;box-shadow:0 0 30px rgba(95,180,214,.35)}
+.d-tank i{position:absolute;width:18%;height:14%;background:#f29a2e;border-radius:50% 40% 40% 50%;animation:swim 7s ease-in-out infinite alternate}
+.d-tank i::after{content:"";position:absolute;right:-30%;top:15%;border:6px solid transparent;border-left:9px solid #f29a2e}
+.d-tank i:nth-child(1){top:25%}.d-tank i:nth-child(2){top:55%;animation-duration:9s;animation-delay:-3s}.d-tank i:nth-child(3){top:40%;animation-duration:5.5s;animation-delay:-1s}
+@keyframes swim{from{left:6%}to{left:70%}}
+.d-rug{left:4%;right:4%;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#9d1f2a 0 40px,#b02634 40px 80px);border-top:4px solid var(--gold);border-bottom:4px solid var(--gold)}
+.d-neon{top:96px;right:22px;font:700 clamp(18px,2.4vw,26px) "Be Vietnam Pro",sans-serif;color:#ffd6f1;text-shadow:0 0 6px #ff4fb8,0 0 16px #ff4fb8,0 0 30px #ff2fa0;border:3px solid #ff9fdc;padding:4px 14px;border-radius:10px;box-shadow:0 0 14px #ff4fb8,inset 0 0 10px #ff4fb8;animation:neon 4s infinite}
+@keyframes neon{0%,52%,55%,100%{filter:none}53%{filter:brightness(.45)}}
+#row{position:relative;z-index:1;display:flex;gap:clamp(40px,6vw,90px);overflow-x:auto;padding:clamp(56px,8vh,80px) clamp(24px,8vw,120px) 30px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;align-items:flex-start;perspective:1400px}
+.ch{flex:none;width:min(260px,64vw);align-self:center;border-left:4px solid var(--red);padding:8px 0 8px 18px}
+.ch small{display:block;color:var(--gold);font-weight:600;font-size:14px}
+.ch h2{font-size:clamp(28px,4vw,40px);margin:6px 0 10px}
+.ch p{color:var(--dim);margin:0;font-size:15px}
+.art{flex:none;display:flex;flex-direction:column;align-items:center;gap:16px;width:min(30vh,72vw);position:relative}
+.lamp{width:40%;height:9px;border-radius:0 0 8px 8px;background:linear-gradient(#f0f0e8,#9aa7a2);margin-bottom:-12px;z-index:2;position:relative}
+.lamp::after{content:"";position:absolute;left:-40%;right:-40%;top:8px;height:46vh;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(240,255,250,.16),transparent 70%);pointer-events:none}
+.frame{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:1000/1418;padding:clamp(8px,1.3vh,14px);background:linear-gradient(135deg,#f4d98a,#a87a26 30%,#f0cf78 52%,#6d4a14 78%,#d4a84b);box-shadow:0 0 0 2px #2b1a05,inset 0 0 0 3px #5b3d0e,0 26px 50px rgba(0,0,0,.6);transform-style:preserve-3d;transition:transform .25s ease-out;border-radius:3px;position:relative}
+.frame:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.mat{width:100%;height:100%;overflow:hidden;background:#000;box-shadow:inset 0 0 0 2px #2b1a05}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;animation:breathe 6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes breathe{50%{transform:scale(1.018) translateY(-.4%)}}
+.art.mirror .frame img{transform:scaleX(-1);animation:none}
+.art.stare .frame{filter:saturate(1.4) brightness(1.08)}
+.stamp{font-size:15px!important;position:absolute;bottom:14px;right:-16px;transform:rotate(-8deg);border:3px solid var(--red);color:var(--red);background:rgba(243,237,224,.92);font:900 clamp(15px,2.2vh,20px)/1.1 "Playfair Display",serif;padding:6px 12px;text-align:center;z-index:3;display:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.stamp .stars{display:block;font-size:14px;color:#b07a12}
+.art.done .stamp{display:block}
+.plaque{text-align:center}
+.plaque h3{font-size:clamp(18px,2.3vh,22px)}
+.plaque div{font-size:13.5px;color:var(--dim)}
+.clip{background:var(--paper);color:var(--pink);padding:18px 16px 14px;border-radius:4px;width:100%;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;transform:rotate(-.6deg)}
+.clip::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:linear-gradient(#9aa7a2,#56625e);border-radius:4px}
+.clip b{display:block;font-size:12.5px;color:#a3332a;font-weight:700;margin-bottom:4px}
+.clip q{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;display:block;quotes:"“" "”"}
+.clip .f{margin-top:8px;padding-top:8px;border-top:1px dashed #b8ad97;font-size:13px;color:#5a5549}
+#hint{margin:0;padding:0 16px 22px;text-align:center;color:var(--dim);font-size:14px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--paper);color:var(--pink);border-left:5px solid var(--red);padding:12px 20px;border-radius:4px;font-size:15.5px;opacity:0;transition:.35s;z-index:80;pointer-events:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:20px clamp(16px,4vw,48px) 28px;background:#071b19;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer b{color:var(--gold);font-weight:600}
+</style>
+<main id="hall">
+  <div id="decor" aria-hidden="true">
+    <div class="d d-neon">MỞ CỬA · OPEN</div>
+    <svg class="d d-chand" viewBox="0 0 240 130"><line x1="120" y1="0" x2="120" y2="40" stroke="#c9a14a" stroke-width="3"/><path d="M40 70 Q120 120 200 70" fill="none" stroke="#d4a84b" stroke-width="5"/><path d="M70 62 Q120 100 170 62" fill="none" stroke="#d4a84b" stroke-width="4"/><circle cx="120" cy="44" r="10" fill="#d4a84b"/><g fill="#fff6d0"><rect x="36" y="52" width="8" height="18"/><rect x="66" y="50" width="8" height="16"/><rect x="116" y="70" width="8" height="18"/><rect x="166" y="50" width="8" height="16"/><rect x="196" y="52" width="8" height="18"/></g><g fill="#ffd36b"><circle cx="40" cy="47" r="5"/><circle cx="70" cy="45" r="5"/><circle cx="120" cy="65" r="5"/><circle cx="170" cy="45" r="5"/><circle cx="200" cy="47" r="5"/></g><g fill="#e8f4ff" opacity=".8"><path d="M90 90l5 12-5 12-5-12z"/><path d="M120 100l5 12-5 12-5-12z"/><path d="M150 90l5 12-5 12-5-12z"/></g></svg>
+    <svg class="d d-plant l" viewBox="0 0 120 190"><g fill="#3f8f5a"><ellipse cx="60" cy="70" rx="14" ry="58" transform="rotate(-25 60 120)"/><ellipse cx="60" cy="70" rx="14" ry="58" transform="rotate(20 60 120)"/><ellipse cx="60" cy="60" rx="13" ry="60"/><ellipse cx="60" cy="80" rx="12" ry="46" transform="rotate(-55 60 125)" fill="#2f7448"/><ellipse cx="60" cy="80" rx="12" ry="46" transform="rotate(50 60 125)" fill="#2f7448"/></g><path d="M28 120h64l-9 66H37z" fill="#b5532f"/><rect x="24" y="114" width="72" height="12" rx="3" fill="#c96a3f"/></svg>
+    <svg class="d d-plant r" viewBox="0 0 120 190"><g fill="#3f8f5a"><ellipse cx="60" cy="70" rx="14" ry="58" transform="rotate(-25 60 120)"/><ellipse cx="60" cy="70" rx="14" ry="58" transform="rotate(20 60 120)"/><ellipse cx="60" cy="60" rx="13" ry="60"/><ellipse cx="60" cy="80" rx="12" ry="46" transform="rotate(-55 60 125)" fill="#2f7448"/><ellipse cx="60" cy="80" rx="12" ry="46" transform="rotate(50 60 125)" fill="#2f7448"/></g><path d="M28 120h64l-9 66H37z" fill="#b5532f"/><rect x="24" y="114" width="72" height="12" rx="3" fill="#c96a3f"/></svg>
+    <div class="d d-tank"><i></i><i></i><i></i></div>
+    <div class="d d-rug"></div>
+  </div>
+  <nav id="lvbar" aria-label="Levels"></nav>
+  <div id="row" tabindex="0"></div>
+  <p id="hint" data-t="hint"></p>
+</main>
+<footer><span><span data-t="credit"></span> <b>JIUHAN × Midjourney V9</b></span><span data-t="keys0"></span></footer>
+<div id="toast" role="status"></div>
+<div id="cheat" role="dialog" aria-label="Cheat"></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,14,13,.88);backdrop-filter:blur(4px)}
+.ov.on{display:flex}
+#intro{flex-direction:column;overflow:auto}
+.env{position:relative;width:min(560px,92vw);aspect-ratio:1.6;background:linear-gradient(160deg,#efe3c8,#d9c7a1);border-radius:6px;box-shadow:0 30px 80px #000;transition:transform .6s,opacity .5s}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,#cbb68c 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,#cbb68c 50%,transparent 50.4%);border-radius:6px}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#e6d6b2,#d4bf94);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.env .to{position:absolute;left:8%;bottom:12%;color:#4a3a20;font:600 clamp(22px,4vw,30px) "Dancing Script",cursive}
+.env .to small{display:block;font:500 13px "Be Vietnam Pro",sans-serif;color:#7a6542}
+.wax{all:unset;cursor:pointer;position:absolute;left:50%;top:58%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8574c,#a11f18 60%,#6e120e);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.35);display:grid;place-items:center;color:#f7d3c9;font:700 30px "Playfair Display",serif;transition:transform .2s}
+.wax::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px dashed rgba(255,210,200,.45)}
+.wax:hover{transform:scale(1.06) rotate(-6deg)}
+.wax:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.envhint{color:var(--dim);margin-top:18px;font-size:15px;text-align:center}
+#intro.open .env{display:none}#intro.open .envhint{display:none}
+.letter{background:#f6efdd;background-image:radial-gradient(ellipse at 20% 10%,rgba(160,120,60,.12),transparent 60%),radial-gradient(ellipse at 90% 95%,rgba(140,100,40,.16),transparent 55%),repeating-linear-gradient(transparent 0 31px,rgba(120,150,170,.18) 31px 32px);color:#2a2418;max-width:600px;width:100%;padding:clamp(24px,4.5vw,48px) clamp(22px,5vw,52px);border-radius:2px;box-shadow:0 30px 80px #000,inset 0 0 60px rgba(150,110,50,.18);position:relative;max-height:94vh;overflow:auto;font-size:16px;line-height:2}
+#intro:not(.open) .letter{display:none}
+#intro.open .letter,#debt.on .letter,#dawn.on .letter{animation:rise .7s ease-out}
+.letter h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin:4px 0 10px}
+.letter .ps{font-style:italic;color:#6b5c40}
+@keyframes rise{from{transform:translateY(60px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.lh{display:flex;align-items:center;gap:12px;border-bottom:2px solid #a3332a;padding-bottom:10px;margin-bottom:14px;line-height:1.3}
+.lh .cross{width:30px;height:30px}
+.lh b{font:900 20px "Playfair Display",serif;display:block}
+.lh span{font-size:12.5px;color:#6b5c40}
+.date{text-align:right;font-style:italic;color:#6b5c40;font-family:"Playfair Display",serif}
+.letter p{margin:0 0 6px}
+.letter .hi{font-family:"Playfair Display",serif;font-weight:700;font-size:18px}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:8px 0 14px;min-height:130px}
+.sign .who{line-height:1.2}
+.sign .who i{display:block;font-family:"Playfair Display",serif;color:#6b5c40}
+.sign .sig{font:700 clamp(36px,6vw,48px)/1 "Dancing Script",cursive;color:#1f2a5a;transform:rotate(-4deg);display:block;margin:6px 0 2px}
+.rstamp{width:138px;height:138px;flex:none;transform:rotate(-14deg);opacity:.88;mix-blend-mode:multiply;margin-right:6px}
+.letter .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;line-height:1.4}
+.letter .btn{background:#fff;color:#2a2418;border-color:#c9bea6}
+.letter .btn.main{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<div class="ov on" id="intro" role="dialog" aria-modal="true">
+  <div class="env"><div class="flap"></div><div class="to"><small data-t="envTo"></small><span data-t="envName"></span></div><button class="wax" id="iSeal" aria-label="Mở thư">JH</button></div>
+  <p class="envhint" data-t="envHint"></p>
+  <div class="letter">
+    <div class="lh"><div class="cross"></div><div><b id="lhT"></b><span data-t="lhAddr"></span></div></div>
+    <div class="date" id="lDate"></div>
+    <p class="hi" data-t="dear"></p>
+    <p data-t="intro1"></p><p data-t="intro2"></p><p data-t="intro3"></p><p data-t="intro4"></p>
+    <div class="sign">
+      <div class="who"><span data-t="regards"></span><span class="sig">Jiu Han</span><i data-t="director"></i></div>
+      <svg class="rstamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><filter id="grunge"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.5"/><feComposite in="SourceGraphic" operator="in"/></filter>
+        <path id="ringp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+        <g filter="url(#grunge)" fill="#c0281f" stroke="#c0281f">
+          <circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/>
+          <text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="15" letter-spacing="1.5" stroke="none"><textPath href="#ringp">BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦</textPath></text>
+          <text x="100" y="96" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="24" stroke="none">JIU HAN</text>
+          <text x="100" y="124" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" stroke="none">MỜI · INVITES</text>
+        </g>
+      </svg>
+    </div>
+    <div class="row"><button class="btn" id="iLang">English</button><button class="btn main" id="iGo" data-t="start"></button></div>
+  </div>
+</div>
+
+<div class="ov" id="debt" role="dialog" aria-modal="true">
+  <div class="letter">
+    <div class="lh"><div class="cross" style="background:#2a2418"></div><div><b data-t="debtFrom"></b><span data-t="debtAddr"></span></div></div>
+    <div class="date" id="dDate"></div>
+    <h2 data-t="debtT"></h2>
+    <p class="hi" data-t="debt1"></p><p data-t="debt2"></p><p data-t="debt3"></p><p class="ps" data-t="debt4"></p>
+    <div class="sign"><div class="who"><span class="sig" style="font-size:36px">L. Kurator</span><i data-t="debtSign"></i></div><div id="dStamp"></div></div>
+    <div class="row"><span></span><button class="btn main" id="dOk" data-t="debtOk"></button></div>
+  </div>
+</div>
+<div class="ov" id="dawn" role="dialog" aria-modal="true">
+  <div class="letter">
+    <div class="lh"><div class="cross" style="background:#2a2418"></div><div><b data-t="debtFrom"></b><span data-t="dawnL"></span></div></div>
+    <div class="date" id="eDate"></div>
+    <h2 id="eT"></h2>
+    <p id="e1"></p><p id="e2"></p><p id="e4" style="font-weight:600"></p><p class="ps" id="e3"></p><p class="ps" id="e4b"></p>
+    <div class="sign"><div class="who"><span data-t="fundL"></span><span class="sig" id="eM" style="color:#1f6b3a"></span><i id="eR"></i></div><div id="eStamp"></div></div>
+    <div class="row"><button class="btn" id="eNew" data-t="restart"></button><button class="btn" id="eWall" data-t="seeWall"></button><button class="btn main" id="eNext"></button></div>
+  </div>
+</div>
+
+<style>
+#hud{position:absolute;top:14px;right:14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:calc(100% - 190px)}
+.meter{display:flex;align-items:center;gap:8px;background:rgba(8,29,27,.88);border:1px solid #2f6a62;border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
+.mbar{width:clamp(70px,14vw,160px);height:10px;border-radius:5px;background:#22433f;overflow:hidden}.mbar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s,background .25s}
+.meter b{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+#bubble{position:absolute;top:72px;left:50%;z-index:3;max-width:min(380px,80%);background:var(--paper);color:var(--pink);font:italic 700 17px/1.35 "Playfair Display",serif;padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transform:translate(-50%,8px) scale(.92);transition:.25s;pointer-events:none}
+#bubble::after{content:"";position:absolute;left:30px;bottom:-10px;border:10px solid transparent;border-top-color:var(--paper);border-bottom:0}
+#bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.tool.locked{opacity:.5;border-style:dashed}
+.shopbox{background:#0c2a27;border:1px solid #2f6a62;max-width:760px;width:100%;border-radius:6px;padding:clamp(18px,3vw,30px);max-height:94vh;overflow:auto;box-shadow:0 30px 80px #000}
+.shopbox h2{font-size:clamp(26px,3.6vw,36px)}.shopbox .sub{color:var(--dim);margin:6px 0 16px}.shopbox .sub b{color:var(--gold)}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:#0f302c;border:1px solid #2f6a62;border-radius:8px;padding:12px 14px}
+.item svg{width:52px;height:52px}.item h3{font-size:19px}.item p{margin:2px 0 0;color:var(--dim);font-size:14px}.item small{color:var(--gold);font-size:13px}
+@media(max-width:560px){.item{grid-template-columns:40px minmax(0,1fr)}.item .btn{grid-column:1/-1}}
+.shopbox .row{display:flex;justify-content:flex-end;margin-top:14px}
+.sec{font-size:22px;margin:24px 0 10px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.bdg{display:flex;gap:10px;align-items:center;background:#0f302c;border:1px solid #2f6a62;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--dim);line-height:1.35}
+.bdg i{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4d98a,#a87a26);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 0 0 3px #6d4a14}
+.bdg b{display:block;color:var(--ink);font-size:14px}
+.bdg.no{opacity:.45}.bdg.no i{background:#2b4a46;box-shadow:none}
+.lb{list-style:none;padding:0;margin:0;counter-reset:r}
+.lb li{counter-increment:r;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:8px 10px;border-bottom:1px solid #1f4f49}
+.lb li::before{content:counter(r);font-weight:700;color:var(--gold);grid-row:1/3}
+.lb li span{grid-column:2;font-weight:600}.lb li small{grid-column:2;color:var(--dim)}
+.lb li b{grid-row:1/3;grid-column:3;font-family:"Playfair Display",serif;color:var(--gold);font-size:20px}
+.lb li.me{background:#123a35;border-radius:6px}
+.lb li.none{display:block;color:var(--dim)}.lb li.none::before{content:none}
+</style>
+<div class="ov" id="lvup" role="dialog" aria-modal="true"><div class="letter">
+  <div id="lvStamp" style="display:flex;justify-content:center"></div>
+  <h2 data-t="lvUpT"></h2><p class="hi" id="lvName"></p><p id="lvDesc"></p>
+  <button class="box" id="lvBox" aria-label="Mystery box"><span class="bx"></span><span class="lid"></span></button>
+  <p class="rew" id="lvRew"></p><p class="ps" data-t="boxHint" id="lvBoxHint"></p>
+  <div class="row" style="justify-content:center"><button class="btn main" id="lvGo"></button></div>
+</div></div>
+<div class="ov" id="cam" role="dialog" aria-modal="true">
+  <div class="pre">
+    <button class="shot" id="camShot" aria-label="Camera"><svg viewBox="0 0 64 64" fill="none" stroke="#1b1d1a" stroke-width="4" stroke-linejoin="round"><path d="M8 20h12l5-7h14l5 7h12v32H8z"/><circle cx="32" cy="35" r="10"/><circle cx="50" cy="26" r="1.5" fill="#1b1d1a"/></svg></button>
+    <div class="lab" data-t="camL"></div><button class="skip" id="camSkip" data-t="camSkip"></button>
+  </div>
+  <div class="pic"><img id="camImg" alt=""><p class="note" id="camNote" data-t="camNote"></p>
+    <div class="row"><button class="btn" id="camSave" data-t="camSave"></button><button class="btn main" id="camGo" data-t="camGo"></button></div></div>
+</div>
+<div id="flash"></div>
+<div class="ov" id="nightL" role="dialog" aria-modal="true"><div class="letter">
+  <div class="lh"><div class="cross" style="background:#2a2418"></div><div><b data-t="debtFrom"></b><span data-t="nightSub"></span></div></div>
+  <div id="nStamp" style="float:right;margin:-6px 0 0 10px"></div>
+  <h2 id="nT"></h2><p id="n1"></p><p id="n2"></p><p class="hi" data-t="mutT"></p><ul class="mutl" id="nMut"></ul><p class="ps" id="n3"></p>
+  <div class="row"><span></span><button class="btn main" id="nGo" data-t="nightGo"></button></div>
+</div></div>
+<div class="ov" id="shop" role="dialog" aria-modal="true"><div class="shopbox"><h2 data-t="shopT"></h2><p class="sub" id="shSub"></p><div class="items" id="shItems"></div><div class="row"><button class="btn main" id="shClose" data-t="close"></button></div></div></div>
+
+<style>
+#studio{position:fixed;inset:0;z-index:50;background:#081d1b;display:none;grid-template-columns:minmax(0,1fr) 340px}
+#studio.on{display:grid}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 30%,#1f5a53,#081d1b 70%);overflow:hidden}
+#stage::before{content:"";position:absolute;top:-40px;left:50%;width:260px;height:90px;margin-left:-130px;border-radius:50%;background:radial-gradient(#fff,#cfe 40%,transparent 70%);opacity:.35;pointer-events:none}
+#cv{display:block;touch-action:none;box-shadow:0 0 0 8px #e9eee9,0 0 0 10px #9aa7a2,0 30px 80px #000;cursor:none}
+#ring{position:absolute;border:1.5px solid rgba(255,255,255,.9);border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.6);display:none;transform:translate(-50%,-50%)}
+#zone{position:absolute;pointer-events:none;border:2px dashed var(--gold);display:none;border-radius:6px}
+#zone.avoid{border-color:#5fe0a8}
+#zone span{position:absolute;top:-26px;left:0;font-size:12.5px;font-weight:700;background:var(--gold);color:#10201d;padding:2px 8px;border-radius:4px;white-space:nowrap}
+#zone.avoid span{background:#5fe0a8}
+#side{background:#0c2a27;border-left:1px solid #1f4f49;padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+#side h3{font-size:26px}
+#side .sub{color:var(--dim);font-size:14px;margin-top:2px}
+#side .clip{transform:none}
+.lbl{font-size:13px;color:var(--dim);margin-bottom:6px;font-weight:500}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tool{min-height:52px;border:1px solid #2f6a62;background:#0f302c;border-radius:6px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.tool svg{width:20px;height:20px}
+.tool[aria-pressed=true]{background:var(--gold);color:#10201d;border-color:var(--gold)}
+.sl{display:grid;grid-template-columns:74px minmax(0,1fr) 34px;align-items:center;gap:8px;font-size:14px}
+.sl output{color:var(--dim);text-align:right;font-size:13px}
+input[type=range]{accent-color:var(--gold);width:100%;height:28px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.acts .btn{padding:0 8px;font-size:14px}
+.acts .btn[aria-pressed=true]{background:#1f5a53;border-color:var(--gold)}
+#close{position:absolute;top:14px;left:14px;z-index:3;background:rgba(8,29,27,.85)}
+.keys{font-size:12.5px;color:#86a59d;line-height:1.6}
+@media(max-width:820px){
+  #studio{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  #side{border-left:0;border-top:1px solid #1f4f49;max-height:50vh;padding:12px 14px;gap:10px}
+  #side h3{font-size:20px}.keys{display:none}
+  .tools{grid-template-columns:repeat(6,minmax(0,1fr))}.tool span{font-size:11px}
+}
+</style>
+<section id="studio" role="dialog" aria-modal="true">
+  <div id="stage">
+    <button class="pill" id="close" data-t="back"></button>
+    <div id="hud"><span class="chip warn" id="oBoss" hidden></span><span class="chip" id="oClock"></span><span class="chip combo" id="oCombo" hidden></span><div class="meter"><span data-t="sat"></span><div class="mbar"><i id="mFill"></i></div><b id="mPct">0%</b></div><small id="mDbg" hidden></small></div>
+    <div id="bubble" role="status"></div>
+    <canvas id="cv"></canvas>
+    <div id="zone"><span></span></div><div id="zones"></div><div id="dark"></div>
+    <div id="ring"></div>
+  </div>
+  <aside id="side">
+    <div><h3 id="sName"></h3><div class="sub" id="sSub"></div></div>
+    <div class="clip"><b data-t="reqL"></b><q id="sReq"></q><div class="f" id="sTip"></div></div>
+    <div><div class="lbl" data-t="toolsL"></div><div class="tools" id="tools"></div></div>
+    <div style="display:grid;gap:2px">
+      <label class="sl"><span data-t="size"></span><input type="range" id="rSize" min="20" max="320" value="110"><output id="oSize">110</output></label>
+      <label class="sl"><span data-t="str"></span><input type="range" id="rStr" min="5" max="100" value="50"><output id="oStr">50</output></label>
+    </div>
+    <div class="acts">
+      <button class="btn" id="aZone" aria-pressed="true" data-t="zoneB"></button>
+      <button class="btn" id="aUndo" disabled data-t="undo"></button>
+      <button class="btn" id="aReset" data-t="reset"></button>
+      <button class="btn" id="aRand" data-t="rand"></button>
+      <button class="btn" id="aLive" aria-pressed="false" data-t="live"></button>
+      <button class="btn" id="aCmp" data-t="cmp"></button>
+      <button class="btn" id="aShop" style="grid-column:1/-1" data-t="shop"></button>
+      <button class="btn main" id="aDone" style="grid-column:1/-1" data-t="finish"></button>
+    </div>
+    <div class="acts"><button class="btn" id="sPrev" data-t="prevP"></button><button class="btn" id="sNext" data-t="nextP"></button></div>
+    <div class="keys" data-t="keys"></div>
+  </aside>
+</section>
+
+<style>
+.res{background:var(--paper);color:var(--pink);max-width:720px;width:100%;border-radius:4px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 80px #000;max-height:94vh;overflow:auto}
+.res h2{font-size:clamp(24px,3.4vw,32px)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ba figure{margin:0;position:relative}
+.ba img{width:100%;aspect-ratio:1000/1418;object-fit:cover;display:block;border:6px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.ba figcaption{font-size:13px;font-weight:600;color:#5a5549;margin-top:6px;text-align:center}
+.res .stamp{display:block;bottom:-12px;right:-14px}
+.res q{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(18px,2.4vw,22px);line-height:1.35;quotes:"“" "”";margin:4px 0 6px}
+.res .who{font-size:14px;color:#5a5549;margin-bottom:16px}
+.res .stars{font-size:22px;color:#b07a12}
+.fee{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border:2px dashed #b8ad97;padding:8px 14px;border-radius:6px;margin-bottom:10px;width:fit-content}.fee span{font-size:13px;color:#5a5549;font-weight:600}.fee b{font:900 26px "Playfair Display",serif;color:#1f6b3a}.fee small{flex-basis:100%;font-size:13px;color:#a3332a;font-style:italic}
+.res .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.res .btn{background:#fff;color:var(--pink);border-color:#c9bea6}.res .btn.main{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<div class="ov" id="result" role="dialog" aria-modal="true">
+  <div class="res">
+    <h2 id="rT"></h2>
+    <div class="ba">
+      <figure><img id="rB" alt=""><figcaption data-t="before"></figcaption></figure>
+      <figure><img id="rA" alt=""><figcaption data-t="after"></figcaption><div class="stamp" data-t="op"></div></figure>
+    </div>
+    <div class="fee" id="rF"></div><div class="stars" id="rS"></div>
+    <q id="rQ"></q>
+    <div class="who" id="rW"></div>
+    <div class="row"><button class="btn" id="rRedo" data-t="redo"></button><button class="btn" id="rHall" data-t="toHall"></button><button class="btn main" id="rNext" data-t="nextCase"></button></div>
+  </div>
+</div>
+
+<style>
+.wallbox{background:#0c2a27;border:1px solid #2f6a62;max-width:1100px;width:100%;border-radius:6px;padding:clamp(18px,3vw,32px);max-height:94vh;overflow:auto;box-shadow:0 30px 80px #000}
+.wallbox h2{font-size:clamp(28px,4vw,42px)}
+.rank{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:10px 0 4px}
+.rank b{font-family:"Playfair Display",serif;font-size:clamp(22px,3vw,30px);color:var(--gold)}
+.rank span{color:var(--dim)}
+.news{background:var(--paper);color:var(--pink);border-left:6px solid var(--red);padding:14px 18px;margin:16px 0;border-radius:4px;font-size:15.5px}
+.news b{display:block;color:#a3332a;font-size:13px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:18px 0}
+.cell{text-align:center;font-size:13px}
+.cell img{width:100%;aspect-ratio:1000/1418;object-fit:cover;display:block;border:5px solid #d4a84b;background:#000}
+.cell.no img{filter:grayscale(1) brightness(.35)}
+.cell div{margin-top:4px;font-weight:600}
+.wallbox .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+</style>
+<div class="ov" id="wall" role="dialog" aria-modal="true">
+  <div class="wallbox">
+    <h2 data-t="wallT"></h2>
+    <label class="nm"><span data-t="nameL"></span><input id="wName" maxlength="40" autocomplete="off"></label>
+    <img id="wCert" alt="">
+    <div class="rank" id="wRank"></div>
+    <div class="news" id="wNews"></div>
+    <div class="grid" id="wGrid"></div>
+    <h3 class="sec" data-t="badgesT"></h3><div class="badges" id="wBadges"></div>
+    <h3 class="sec" data-t="lbT"></h3><ol class="lb" id="wLB"></ol>
+    <div class="row"><button class="btn" id="wReset" data-t="newShift"></button><button class="btn" id="wSave" hidden data-t="saveWall"></button><button class="btn main" id="wClose" data-t="keepGoing"></button></div>
+  </div>
+</div>
+
+<script>
+{
+const D=[
+{id:"12",n:"Vincent van Gogh",y:"1853–1890",mv:["Hậu Ấn tượng","Post-Impressionism"],
+ f:["Tự cắt tai trái năm 1888; tương truyền cả đời chỉ bán được một bức tranh.","Cut off his left ear in 1888; legend says he sold just one painting in his lifetime."],
+ r:["Tai trái… chuyện dài lắm. Bác sĩ làm cái tai còn lại TO hẳn ra giùm, để không ai để ý bên kia.","My left ear… long story. Just make the other one HUGE so nobody notices."],
+ tip:["Dùng Phồng lên cái tai.","Use Bloat on the ear."],z:[.08,.38,.36,.7],m:"more",
+ ok:["Tuyệt! Giờ ai cũng nhìn cái tai này. Tôi sẽ vẽ nó vào giữa đám hoa hướng dương.","Perfect! Everyone's staring at this ear now. I'll paint it among my sunflowers."],
+ bad:["Tai đâu? Tôi chỉ còn một cái mà bác sĩ cũng bỏ qua nó!","The ear?! I've only got one left and you ignored it!"]},
+{id:"10",n:"Leonardo da Vinci",y:"1452–1519",mv:["Phục Hưng","Renaissance"],
+ f:["Viết sổ tay bằng chữ ngược, phải soi gương mới đọc được.","Wrote his notebooks in mirror script: you need a mirror to read them."],
+ r:["Đừng đụng vào bộ râu, tôi giấu bản vẽ máy bay trong đó. Phần còn lại cứ tự nhiên sáng tạo.","Don't touch the beard. I hid my flying machine sketches in there. Everything else is yours."],
+ tip:["Tránh vùng râu. Thử Xoắn ở mũi hoặc mắt.","Stay off the beard. Try Twirl on the nose or eyes."],z:[.1,.56,.95,1],m:"avoid",
+ ok:["Râu còn nguyên, bản vẽ an toàn. Bác sĩ đúng là một thiên tài Phục Hưng.","Beard intact, sketches safe. You, doctor, are a true Renaissance genius."],
+ bad:["Bác sĩ vừa xoá sổ cả bản thiết kế máy bay của tôi! Thế giới lại phải chờ thêm 400 năm.","You just erased my flying machine! The world now waits another 400 years."]},
+{id:"13",n:"Pablo Picasso",y:"1881–1973",mv:["Lập thể","Cubism"],
+ f:["Tên thánh đầy đủ dài hơn hai chục chữ, ông chỉ giữ lại họ của mẹ.","His full baptismal name runs over twenty words; he kept only his mother's surname."],
+ r:["Mặt tôi cân đối quá, chẳng Lập thể chút nào. Bóp lệch giùm, mắt một nơi mũi một nẻo.","My face is far too symmetrical. Not Cubist at all. Eyes here, nose over there, please."],
+ tip:["Xoắn và Đẩy thật mạnh khắp mặt, hoặc bấm Ngẫu hứng.","Go wild with Twirl and Push everywhere, or hit Random."],z:[.05,.05,.95,.95],m:"any",
+ ok:["Cuối cùng! Giờ tôi nhìn được hai phía cùng lúc. Tôi sẽ gọi đây là Thời kỳ Bác sĩ.","Finally! I can see from two angles at once. I'll call this my Doctor Period."],
+ bad:["Vẫn còn giống người quá. Bác sĩ theo trường phái Hiện thực à?","Still looks far too human. Are you a Realist or something?"]},
+{id:"14",n:"Salvador Dalí",y:"1904–1989",mv:["Siêu thực","Surrealism"],
+ f:["Theo lời ông, bộ ria vuốt sáp là ăng-ten bắt cảm hứng từ vũ trụ.","He claimed his waxed moustache was an antenna for cosmic inspiration."],
+ r:["Ria tôi bắt sóng yếu quá. Kéo nó cong vút lên nữa, lên tận mắt!","My moustache has weak reception. Curl it higher, right up to my eyes!"],
+ tip:["Đẩy hai đầu ria lên, hoặc Xoắn chúng.","Push the moustache tips up, or Twirl them."],z:[.2,.46,.85,.66],m:"more",
+ ok:["Sóng mạnh rồi! Tôi vừa nhận được ý tưởng về một chiếc đồng hồ… đang tan chảy.","Full signal! I'm receiving an idea about a clock… that melts."],
+ bad:["Ria vẫn y nguyên! Tôi đang mất kết nối với vũ trụ đấy, bác sĩ.","The moustache is unchanged! I'm losing my connection to the universe, doctor."]},
+{id:"15",n:"Frida Kahlo",y:"1907–1954",mv:["Siêu thực · Dân gian Mexico","Surrealism · Mexican folk art"],
+ f:["Sau tai nạn xe buýt, bà vẽ từ giường bệnh với tấm gương gắn trên đầu giường.","After a bus accident she painted from her bed, with a mirror fixed above it."],
+ r:["Lông mày là chữ ký của tôi, ai đụng vào là biết tay. Còn môi thì thu nhỏ chút cũng được.","My eyebrow is my signature. Touch it and you'll regret it. The lips could be smaller, though."],
+ tip:["Tránh xa lông mày! Thử Hóp ở môi.","Stay away from the brow! Try Pucker on the lips."],z:[.1,.36,.95,.5],m:"avoid",
+ ok:["Lông mày vẫn hoàn hảo. Bác sĩ được xuất hiện trong bức tự họa tiếp theo của tôi.","The brow is still perfect. You may appear in my next self-portrait."],
+ bad:["BÁC SĨ ĐÃ LÀM GÌ VỚI LÔNG MÀY CỦA TÔI?! Diego, mang cọ ra đây!","WHAT HAVE YOU DONE TO MY EYEBROW?! Diego, bring me my brushes!"]},
+{id:"07",n:"Claude Monet",y:"1840–1926",mv:["Ấn tượng","Impressionism"],
+ f:["Vẽ ao hoa súng ở Giverny khoảng 250 lần, kể cả khi mắt đã mờ vì cườm.","Painted the Giverny water lilies about 250 times, even as cataracts clouded his eyes."],
+ r:["Mắt tôi mờ lắm rồi. Làm cho to ra giùm, để nhìn hoa súng cho rõ.","My eyes are failing. Make them bigger so I can see my water lilies."],
+ tip:["Phồng lên hai mắt.","Bloat both eyes."],z:[.3,.38,.8,.56],m:"more",
+ ok:["Ồ, giờ tôi thấy rõ từng cánh hoa! Hơi rõ quá, thật ra. Ấn tượng đâu mất rồi?","Oh, I can see every petal! A bit too clearly, honestly. Where did the impression go?"],
+ bad:["Bác sĩ sửa chỗ nào vậy? Tôi vẫn chỉ thấy toàn vệt màu.","What did you fix? I still only see blurry brushstrokes."]},
+{id:"09",n:"Rembrandt van Rijn",y:"1606–1669",mv:["Baroque Hà Lan","Dutch Baroque"],
+ f:["Tự họa khoảng 80 lần, ngắm khuôn mặt mình già đi suốt bốn mươi năm.","Painted himself around 80 times, watching his own face age for forty years."],
+ r:["Tôi tự họa 80 lần rồi, chán cái mũi này lắm. Sửa đúng cái mũi thôi.","I've painted myself 80 times. I'm sick of this nose. Just the nose, please."],
+ tip:["Hóp hoặc Phồng cái mũi.","Pucker or Bloat the nose."],z:[.25,.55,.6,.78],m:"more",
+ ok:["Mũi mới! Vậy là tôi có cớ vẽ thêm 80 bức tự họa nữa.","A new nose! Now I have an excuse for 80 more self-portraits."],
+ bad:["Cái mũi vẫn y nguyên. Bác sĩ có biết mũi nằm ở đâu không?","The nose is exactly the same. Do you know where noses are, doctor?"]},
+{id:"11",n:"Gustav Klimt",y:"1862–1918",mv:["Ly khai Vienna","Vienna Secession"],
+ f:["Dát vàng lá thật lên tranh, Thời kỳ Vàng của ông lấp lánh đúng nghĩa đen.","Applied real gold leaf to his canvases: his Golden Period literally glitters."],
+ r:["Ria tôi chưa đủ xoắn. Cần xoắn như hoa văn trong bức Nụ Hôn.","My moustache isn't swirly enough. Curl it like the patterns in The Kiss."],
+ tip:["Xoắn trái hoặc phải lên hai đầu ria.","Twirl the ends of the moustache."],z:[.1,.62,.95,1],m:"more",
+ ok:["Xoắn đẹp lắm! Dát thêm chút vàng nữa là thành kiệt tác.","Gorgeous swirls! A touch of gold leaf and it's a masterpiece."],
+ bad:["Ria vẫn thẳng đuột. Thế này chỉ đáng gọi là Thời kỳ Bạc.","Still straight as a ruler. This is barely my Silver Period."]},
+{id:"08",n:"Johannes Vermeer",y:"1632–1675",mv:["Thời Hoàng kim Hà Lan","Dutch Golden Age"],
+ f:["Cả đời chỉ để lại khoảng 35 bức tranh và mất đi trong nợ nần.","Left only about 35 paintings and died in debt."],
+ r:["Ba lớp cằm nặng quá, đeo ngọc trai không nổi. Bớt giùm tôi một hai lớp.","Three chins are too heavy for my pearls. Remove one or two, please."],
+ tip:["Hóp vùng cằm, hoặc Đẩy nó lên.","Pucker the chins, or Push them up."],z:[.22,.56,.78,.82],m:"more",
+ ok:["Nhẹ hẳn cổ! Giờ tôi đeo được thêm một chuỗi ngọc trai nữa.","So much lighter! Now I can wear one more string of pearls."],
+ bad:["Cằm vẫn đủ ba lớp. Viện phí tôi xin nợ nhé, như mọi khi.","Still three chins. I'll owe you the fee, as usual."]},
+{id:"01",n:"Henri Matisse",y:"1869–1954",mv:["Dã thú","Fauvism"],
+ f:["Cuối đời ngồi xe lăn, ông cầm kéo cắt giấy màu thay cho cọ vẽ.","Late in life, in a wheelchair, he swapped brushes for scissors and cut paper."],
+ r:["Bộ râu này rậm quá. Tỉa gọn giùm, tôi cũng là dân cầm kéo, tôi tin bác sĩ.","This beard is out of control. Trim it. I'm a scissors man myself, I trust you."],
+ tip:["Hóp hoặc Đẩy bộ râu lên.","Pucker the beard, or Push it up."],z:[.25,.55,.95,.98],m:"more",
+ ok:["Gọn gàng như một tấm giấy cắt! Màu sắc thì để tôi lo.","Neat as a paper cut-out! I'll handle the colours myself."],
+ bad:["Râu vẫn rậm. Đưa kéo đây, tôi tự làm.","Still bushy. Hand me the scissors, I'll do it myself."]},
+{id:"02",n:"René Magritte",y:"1898–1967",mv:["Siêu thực","Surrealism"],
+ f:["Vẽ một cái tẩu rồi ghi ngay bên dưới rằng đây không phải là cái tẩu.","Painted a pipe and wrote underneath that it was not a pipe."],
+ r:["Đây không phải là cái cằm. Nhưng nó to quá, thu nhỏ lại giùm.","This is not a chin. But it's too big, so please shrink it."],
+ tip:["Hóp cái cằm.","Pucker the chin."],z:[.1,.5,.9,.98],m:"more",
+ ok:["Tuyệt vời. Đây không phải là một ca mổ thành công. Nhưng tôi rất hài lòng.","Wonderful. This is not a successful surgery. But I'm delighted."],
+ bad:["Cái cằm vẫn ở đó. Hay đây vốn không phải là cái cằm?","The chin is still there. Or perhaps it was never a chin?"]},
+{id:"06",n:"Caravaggio",y:"1571–1610",mv:["Baroque","Baroque"],
+ f:["Năm 1606 giết một người sau trận ẩu đả, rồi trốn chạy khắp nước Ý đến cuối đời.","Killed a man after a brawl in 1606 and spent the rest of his life on the run."],
+ r:["Tôi đang… ừm, tránh mặt vài người. Đổi cả khuôn mặt giùm, càng khó nhận ra càng tốt.","I'm, uh, avoiding some people. Change my whole face. The less recognizable the better."],
+ tip:["Bóp méo khắp mặt, hoặc bấm Ngẫu hứng vài lần.","Warp everything, or hit Random a few times."],z:[.1,.2,.95,.98],m:"any",
+ ok:["Hoàn hảo, đến mẹ tôi cũng không nhận ra. Trả tiền mặt nhé. Tôi đi cửa sau.","Perfect. My own mother wouldn't know me. Cash okay? I'll use the back door."],
+ bad:["Vẫn nhận ra tôi ngay! Bác sĩ muốn tôi bị bắt à?","Still totally me! Do you want me arrested?"]},
+{id:"04",n:"Francisco Goya",y:"1746–1828",mv:["Lãng mạn","Romanticism"],
+ f:["Về già vẽ thẳng lên tường nhà mình 14 bức Tranh Đen.","In old age he painted 14 Black Paintings directly onto the walls of his house."],
+ r:["Tôi điếc từ năm 46 tuổi. Làm tai to ra giùm, biết đâu nghe lại được.","I went deaf at 46. Make my ear bigger, maybe I'll hear again."],
+ tip:["Phồng cái tai ở bên phải bức ảnh.","Bloat the ear on the right side of the picture."],z:[.72,.3,1,.6],m:"more",
+ ok:["CÁI GÌ? À… tôi nghe thấy rồi! Ồn quá, thu nhỏ lại đi!","WHAT? Oh… I can hear! It's too loud, shrink it back!"],
+ bad:["Bác sĩ nói gì? Tôi không nghe thấy. Vì cái tai vẫn y nguyên đấy.","What did you say? I can't hear you. Because the ear is still the same."]},
+{id:"05",n:"Diego Velázquez",y:"1599–1660",mv:["Baroque Tây Ban Nha","Spanish Baroque"],
+ f:["Tự vẽ mình đứng ngay trong Las Meninas, tay cầm cọ, nhìn thẳng ra người xem.","Painted himself into Las Meninas, brush in hand, staring back at the viewer."],
+ r:["Ria tôi phải dài hơn ria của Dalí. Không thương lượng.","My moustache must be longer than Dalí's. Non-negotiable."],
+ tip:["Đẩy hai đầu ria dài ra hai bên.","Push the moustache ends outward."],z:[.1,.62,.95,.98],m:"more",
+ ok:["Dài hơn Dalí rồi! Nhớ vẽ tôi vào góc tranh để hắn thấy.","Longer than Dalí's! Paint me in the corner so he sees it."],
+ bad:["Ngắn hơn Dalí! Thật là sỉ nhục cho cả triều đình Tây Ban Nha.","Shorter than Dalí's! An insult to the entire Spanish court."]},
+{id:"03",n:"Édouard Manet",y:"1832–1883",mv:["Hiện thực","Realism"],
+ f:["Bức Olympia làm khách Salon 1865 nổi giận đến mức phải cử người đứng canh.","His Olympia so enraged the 1865 Salon that guards were posted beside it."],
+ r:["Mái tóc này còn gây scandal hơn cả bức Olympia. Ép nó xuống giùm.","This hair is more scandalous than Olympia. Flatten it, please."],
+ tip:["Hóp hoặc Đẩy mái tóc xuống.","Pucker the hair, or Push it down."],z:[.1,0,.95,.38],m:"more",
+ ok:["Gọn gàng rồi. Giờ Salon chỉ còn ghét mỗi tranh của tôi thôi.","Tidy at last. Now the Salon can just hate my paintings."],
+ bad:["Tóc vẫn dựng đứng. Chắc họ phải cử người đứng canh cả tôi.","Still standing on end. They'll have to post guards next to me too."]}
+];
+const BASE=[900,1000,800,700,800,600,500,600,400,500,500,450,400,450,400];
+const PAY={"12":"paint","08":"iou","06":"hush"};
+const DEBT=5000,RICH=7000;
+const fmt=n=>n.toLocaleString(lang==='vi'?'vi-VN':'en-US');
+const DEC=[[1000,'d-plant',['Hai chậu cây','Two potted plants']],[2500,'d-chand',['Đèn chùm pha lê','A crystal chandelier']],[4000,'d-tank',['Bể cá vàng','A goldfish tank']],[5500,'d-rug',['Thảm đỏ','A red carpet']],[7000,'d-neon',['Biển đèn neon','A neon sign']]];
+const END={
+ rich:[['Bạn mua luôn bảo tàng','You bought the museum'],[m=>`Trả xong ƒ5.000 tiền thuê, quỹ vẫn dư ƒ${fmt(m-DEBT)}. Ban Quản lý giữ lời: từ sáng nay, bảo tàng thuộc về Bác sĩ. Nhưng toà nhà cũ vẫn cần tiền bảo trì mỗi đêm.`,m=>`After paying the ƒ5,000 rent, the fund still has ƒ${fmt(m-DEBT)} left. The Board keeps its word: as of this morning, the museum is yours. The old building still needs upkeep every night, though.`],['Bức tường Hậu phẫu được treo ở sảnh chính, thay cho 15 bức chân dung cũ. Khách tham quan xếp hàng từ 7 giờ sáng.','The Post-op Wall now hangs in the main hall, replacing the 15 old portraits. Visitors are queueing from 7 am.'],['ĐÃ BÁN','SOLD']],
+ ok:[['Bệnh viện được ở thêm một đêm','The hospital survives another night'],[m=>`Quỹ có ƒ${fmt(m)}, đủ trả ƒ5.000 tiền thuê. Ban Quản lý gia hạn thêm một đêm.`,m=>`The fund holds ƒ${fmt(m)}, enough for the ƒ5,000 rent. The Board extends your lease by one night.`],['Đêm mai phòng chờ sẽ lại đông. Mua bảo tàng thì… để lần sau.','Tomorrow night the waiting room will be full again. Buying the museum will have to wait.'],['ĐÃ TRẢ','PAID']],
+ saved:[['Được cứu bởi một bức tranh','Saved by a painting'],[m=>`Quỹ chỉ có ƒ${fmt(m)}, còn thiếu ƒ${fmt(DEBT-m)}. Ban Quản lý đang định khoá cửa thì thẩm định viên nhìn thấy bức hoa hướng dương mà Van Gogh để lại thay viện phí.`,m=>`The fund holds only ƒ${fmt(m)}, ƒ${fmt(DEBT-m)} short. The Board was about to lock the doors when the appraiser spotted the sunflowers Van Gogh left as payment.`],['Giá trị ước tính: nhiều hơn cả toà nhà. Nợ được xoá sạch.','Estimated value: more than the whole building. The debt is cleared.'],['XOÁ NỢ','CLEARED']],
+ lost:[['Bảo tàng cho nợ… có lãi','The museum lets you owe… with interest'],[m=>`Quỹ chỉ có ƒ${fmt(m)}, còn thiếu ƒ${fmt(DEBT-m)}. Ban Quản lý cho Bác sĩ nợ sang đêm sau, kèm lãi 20%.`,m=>`The fund holds only ƒ${fmt(m)}, ƒ${fmt(DEBT-m)} short. The Board lets you carry the debt to the next night, with 20% interest.`],['Bài học: bệnh nhân không có tiền đôi khi trả bằng thứ quý hơn tiền, nếu họ hài lòng.','Lesson learned: patients without cash sometimes pay with something worth more, if they are happy.'],['GHI NỢ','IOU']]};
+function endKey(){const m=money();if(m>=RICH)return'rich';if(m>=DEBT)return'ok';const v=st.ops['12'];return v&&v.paid?'saved':'lost'}
+function stampSVG(ring,a,b){return `<svg class="rstamp" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#grunge)" fill="#c0281f" stroke="#c0281f"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#ringp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`}
+const RING='BẢO TÀNG ✦ MUSEUM ✦ BAN QUẢN LÝ ✦ THE BOARD ✦';
+function feeOf(i,s){if(NN()>1){const f=Math.round(BASE[i]*Math.pow(1.2,NN()-1)*s/5/10)*10,ins=st.insp===D[i].id;return ins?(s>=4?f*2:0):f}const id=D[i].id,f=Math.round(BASE[i]*(i>=12?1.5:1)*s/5/10)*10;return PAY[id]==='paint'||PAY[id]==='iou'?0:PAY[id]==='hush'?f*2:f}
+const CH=[[0,["Ca 1","Shift 1"],["Ngôi sao","The Celebrities"],["Ai cũng biết mặt. Ai cũng muốn đổi mặt.","Everyone knows their faces. Everyone wants a new one."]],
+ [5,["Ca 2","Shift 2"],["Bậc thầy","The Masters"],["Khó tính, nhiều yêu cầu, ít tiền.","Fussy, demanding, short on cash."]],
+ [10,["Ca 3","Shift 3"],["Hồ sơ khó","The Tough Cases"],["Đọc kỹ phiếu yêu cầu trước khi cầm dao.","Read the request carefully before you pick up the knife."]]];
+const UI={vi:{t:"Bệnh viện Quái nhân",s:"The Oddball Hospital",wall:"Bức tường Hậu phẫu",sound:"Âm thanh",hint:"Lăn chuột để đi dọc phòng chờ · Bấm vào bệnh nhân để đưa vào phòng mổ",credit:"Chân dung:",keys0:"Phím ← → để đi dọc phòng chờ",
+envTo:"Gửi",envName:"Bác sĩ mới nhận việc",envHint:"Bấm vào con dấu sáp để mở thư",lhAddr:"Tầng hầm Bảo tàng · Chỉ mở cửa sau 22:00",dear:"Kính gửi Bác sĩ,",regards:"Trân trọng kính mời,",director:"Giám đốc",intro4:"Mỗi ca làm đẹp, bệnh nhân sẽ trả viện phí bằng đồng Florin (ƒ), nếu họ hài lòng. Cũng có vài người… trả theo kiểu riêng. Làm tốt liên tiếp còn được tiền boa. Ban Giám đốc tạm ứng sẵn ƒ500 để Bác sĩ sắm đồ trong Tủ dụng cụ.",intro1:"Bệnh viện Quái nhân hân hạnh mời Bác sĩ nhận ca trực đêm nay. Bệnh viện chỉ mở cửa sau khi bảo tàng đóng cửa, và phòng chờ đang có 15 bệnh nhân.",intro2:"Họ đã nổi tiếng vài trăm năm và giờ muốn… đẹp hơn một chút. Họ được xếp theo 4 cấp độ, từ dễ đến Boss: Bác sĩ phải làm họ hài lòng mới được lên cấp. Mỗi người cầm một phiếu yêu cầu. Có người muốn to ra, có người muốn nhỏ lại, có người tuyệt đối cấm đụng vào.",intro3:"Nhiệm vụ của Bác sĩ: đọc phiếu, cầm dao (là con chuột), làm họ đẹp lên trước 6 giờ sáng. Đồng hồ chỉ chạy khi Bác sĩ đang ở trong phòng mổ.",start:"Nhận ca trực",
+back:"← Phòng chờ",reqL:"Phiếu yêu cầu",toolsL:"Dụng cụ mổ",size:"Cỡ dao",str:"Lực tay",zoneB:"Vùng mổ",undo:"Hoàn tác",reset:"Làm lại",rand:"Ngẫu hứng",live:"Sống dậy",cmp:"Giữ để so sánh",finish:"Hoàn tất làm đẹp",prevP:"← Ca trước",nextP:"Ca sau →",
+keys:"Phím tắt: 1–6 đổi dụng cụ · [ ] cỡ dao · Ctrl+Z hoàn tác · giữ Space để so sánh · Esc về phòng chờ. Phồng, hóp, xoắn: giữ chuột càng lâu càng mạnh.",
+tools:["Đẩy","Phồng","Hóp","Xoắn trái","Xoắn phải","Phục hồi"],zoneDo:"Vùng cần mổ",zoneNo:"Cấm động vào",
+before:"Trước",after:"Sau",op:"ĐÃ LÀM ĐẸP",save:"Tải ảnh trước/sau",redo:"Làm lại ca này",fee:"Viện phí",restart:"Chơi lại từ Đêm 1",nextNight:n=>`Sang Đêm ${n} →`,nightL:n=>`Đêm ${n}`,nightSub:"Thông báo đầu đêm",nightT:n=>`Đêm ${n} bắt đầu`,nightRent:(r,d,t)=>`Tiền thuê đêm nay: ƒ${r}`+(d?` · Nợ cũ đã cộng lãi: ƒ${d}`:"")+`. Tổng phải trả lúc bình minh: ƒ${t}.`,nightCash:m=>`Quỹ mang sang: ƒ${m}. Bệnh nhân đã quay lại với yêu cầu mới, khó hơn đêm trước.`,nightTime:t=>`Mỗi ca chỉ có ${t} giây. Nợ vượt 3 lần tiền thuê là bệnh viện phá sản.`,mutT:"Biến cố đêm nay:",nightGo:"Bắt đầu ca trực",nightCh:"Ca trực vô tận",nightChD:(t)=>`Phải trả ƒ${t} trước bình minh.`,due:"Phải trả",fund:"Quỹ",perCase:"Mỗi ca",mutsL:"Biến cố",insp:"Thanh tra",paidT:n=>`Đêm ${n}: đã trả đủ`,owedT:n=>`Đêm ${n}: nợ chuyển sang đêm sau`,bankT:"Phá sản!",settle:(r,d,t,m)=>`Tiền thuê ƒ${r}`+(d?` + nợ cũ ƒ${d}`:"")+` = ƒ${t}. Quỹ cuối đêm: ƒ${m}.`,paidL:l=>`Còn dư ƒ${l} mang sang đêm sau.`,owedL:(x,nd)=>`Còn thiếu ƒ${x}. Cộng lãi 20%, đêm sau Bác sĩ nợ ƒ${nd}.`,bankL:nd=>`Nợ ƒ${nd} vượt quá 3 lần tiền thuê. Ban Quản lý khoá cửa bệnh viện.`,survived:n=>`Bác sĩ đã trụ được ${n} đêm.`,lbNight:n=>`Đêm ${n}`,camL:"Chụp ảnh bệnh nhân",camSkip:"Bỏ qua, xem kết quả",camSave:"Lưu ảnh",camGo:"Xem kết quả →",camNote:"Nếu nút Lưu không hiện, nhấn giữ hoặc chuột phải vào ảnh để lưu.",nameL:"Tên trên giấy chứng nhận",music:"Nhạc",baShort:"Tải trước/sau",certT:"GIẤY CHỨNG NHẬN",certS:"BÁC SĨ QUÁI DỊ",certBy:"Bệnh viện Quái nhân trân trọng chứng nhận",certAnon:"Bác sĩ trực đêm",certBody:(n,a,r)=>`đã làm đẹp ${n}/${TOT()} bệnh nhân, đạt trung bình ★${a} và được phong danh hiệu “${r}”.`,certFoot:(m,b,e)=>`Quỹ cuối ca ƒ${m} · ${b} huy hiệu${e?` · ${e}`:""}`,certSign:"Giám đốc",caseFile:"Hồ sơ ca làm đẹp",lvUpT:"LÊN CẤP!",boxHint:"Bấm vào hộp quà bí ẩn để mở phần thưởng.",lvGo:n=>`Vào Level ${n}`,sealed:"Hồ sơ mật. Mở khóa level để đọc.",lvLock:(n,need)=>`Mở ở Level ${n}`,lvNeed:(x,need)=>`Cần ★${need} ở level trước (đang có ★${x})`,lvFinish:n=>`Hoàn tất Level ${n} trước`,lvHintStars:(n,x,need)=>`Level ${n+1} cần ★${need} ở Level ${n}, Bác sĩ đang có ★${x}. Làm lại vài ca ở Level ${n} để tăng sao.`,boss:(t,b)=>b?`Boss: còn ${t} giây`:`Còn ${t} giây`,rewM:v=>`+ƒ${v} tiền thưởng`,rewAne:"Thuốc tê: đồng hồ lùi 45 phút",rewIns:"+1 Bảo hiểm sai sót",shop:"Tủ dụng cụ",shopT:"Tủ dụng cụ",shopSub:m=>`Quỹ hiện tại: <b>ƒ${m}</b> (đã gồm ƒ500 Ban Giám đốc tạm ứng đầu ca). Tiêu ngay hay để dành trả nợ? Lựa chọn là của Bác sĩ. Món nào thiếu tiền thì làm đẹp thêm bệnh nhân để kiếm viện phí.`,shut:"Đã đóng cửa",buy:"Mua",owned:"Đã có",stock:n=>`Đang có: ${n}`,short:m=>`Thiếu ƒ${m}`,bought:n=>`Đã mua: ${n}`,close:"Đóng tủ",sat:"Hài lòng",combo:n=>`Combo x${n}`,clockWarn:"05:00 rồi! Trời sắp sáng, nhanh tay lên!",timeUp:"06:00. Trời sáng, bảo tàng mở cửa!",leftDawn:k=>` Còn ${k} bệnh nhân chưa kịp làm đẹp.`,tipCombo:(n,v)=>`Tiền boa combo x${n}: +ƒ${v}`,tipFast:(t,v)=>`Nhanh tay (${t} giây): +ƒ${v}`,fineL:x=>`Ca hỏng: không có tiền công, đền bù bệnh nhân −ƒ${x}.`,fineDebt:x=>`Quỹ không đủ, ƒ${x} ghi vào nợ bảo tàng.`,insUsed:"Bảo hiểm sai sót đã chi trả: vẫn được 3 sao, giữ combo.",badgeNew:n=>`Huy hiệu mới: ${n}`,badgesT:"Huy hiệu",lbT:"Bảng vàng bác sĩ",lbNone:"Bảng vàng chỉ hiện khi mở trang trên Claude và đã đăng nhập.",lbEmpty:"Chưa có ai trên Bảng vàng. Hãy là người đầu tiên!",lbRank:r=>`Bảng vàng: Bác sĩ đang đứng hạng #${r}.`,someone:"Một bác sĩ",locked:"Cần mua Dao xoắn mạ vàng trong Tủ dụng cụ.",closed:"Trời đã sáng. Bắt đầu ca trực mới để tiếp tục.",newB:a=>`Huy hiệu ca này: ${a}.`,to6:"→ 06:00",walk:"Bỏ về, không trả đồng nào",decorNew:n=>`Phòng chờ có thêm: ${n}`,debtFrom:"Ban Quản lý Bảo tàng",debtAddr:"Tầng 1 · Ngay trên đầu Quý viện",debtT:"Thông báo nợ quá hạn",debt1:"Kính gửi Bệnh viện Quái nhân,",debt2:"Tiền thuê tầng hầm của Quý viện đã quá hạn 214 năm. Tổng nợ: ƒ5.000.",debt3:"Hạn chót: trước khi bảo tàng mở cửa sáng mai. Nếu không thanh toán đủ, chúng tôi sẽ thu hồi tầng hầm và trả cả 15 bức chân dung về khuôn mặt cũ.",debt4:"Tái bút: Nếu Quý viện kiếm được từ ƒ7.000 trở lên, chúng tôi sẵn lòng… bán luôn bảo tàng.",debtSign:"Trưởng ban Quản lý",debtOk:"Đã hiểu, làm tiếp",debtBar:"Nợ bảo tàng",dawnL:"Gửi lúc bình minh",fundL:"Quỹ cuối ca",seeWall:"Xem Bức tường Hậu phẫu",verm:"Giấy nợ của Vermeer: vẫn chưa đòi được.",sigPS:"Tái bút: Camera an ninh ghi lại một chữ ký nhỏ ở góc mỗi bức tranh: JIUHAN × MIDJOURNEY V9.",total:"Quỹ bệnh viện",iou:"Giấy nợ",paint:"Trả bằng tranh",hush:"Gấp đôi, kèm lời dặn: không thấy gì cả",toHall:"Về phòng chờ",nextCase:"Bệnh nhân tiếp theo →",
+wallT:"Bức tường Hậu phẫu",newShift:"Ca trực mới",saveWall:"Tải giấy chứng nhận",keepGoing:"Tiếp tục ca trực",
+prog:(n,a,m)=>`Đã làm đẹp <b>${n}/${TOT()}</b> · <b>ƒ${m.toLocaleString("vi-VN")}</b>`+(n?` · TB <b>★${a}</b>`:""),waiting:"Đang chờ",nothing:"Bệnh nhân chưa được làm đẹp chút nào cả!",extra:" …Nhưng sao chỗ khác trên mặt tôi cũng méo thế này?",
+mirror:n=>`${n} đang tự soi gương trước ca mổ.`,swap:(n,j)=>`${j} ngồi nhầm ghế của ${n}. Phòng chờ hơi hỗn loạn.`,stare:n=>`${n} đang nhìn bác sĩ đầy hy vọng.`,
+newsL:"Tin khẩn từ Bảo tàng",news:"Sáng nay, 15 bức chân dung trong kho bảo tàng bỗng có khuôn mặt mới. Camera an ninh chỉ ghi lại được một chữ ký ở góc tranh: JIUHAN × MIDJOURNEY V9.",left:k=>`Còn ${k} bệnh nhân trong phòng chờ. Bảo tàng sắp mở cửa, nhanh tay lên bác sĩ!`,none:"Chưa có ca nào. Bức tường đang trống trơn.",
+ranks:[["Bác sĩ Phục Hưng","Bàn tay vàng, xứng đáng được vẽ lên trần nhà thờ."],["Bác sĩ Ấn tượng","Nhìn từ xa thì rất ổn."],["Bác sĩ Lập thể","Bệnh nhân không chắc mặt mình đang quay về hướng nào."],["Bác sĩ Siêu thực","Dao mổ của bạn đang… tan chảy."]],
+redoQ:"Mổ lại từ đầu cho cả 15 bệnh nhân?",saved:"Đã tải ảnh.",noSave:"Không tải được ảnh ở đây.",fileWall:"Giay-chung-nhan-Bac-si-Quai-di.jpg"},
+en:{t:"The Oddball Hospital",s:"Bệnh viện Quái nhân",wall:"Post-op Wall",sound:"Sound",hint:"Scroll to walk the waiting room · Click a patient to take them into surgery",credit:"Portraits:",keys0:"Use ← → to walk the waiting room",
+envTo:"To",envName:"Our newly appointed Doctor",envHint:"Click the wax seal to open the letter",lhAddr:"Museum basement · Open only after 10 pm",dear:"Dear Doctor,",regards:"With warm invitation,",director:"Director",intro4:"For every makeover, patients pay a fee in Florins (ƒ), if they are happy. A few of them… pay in their own way. Good streaks earn tips. The Director has advanced you ƒ500 to spend in the Supply Cabinet.",intro1:"The Oddball Hospital is delighted to invite you to tonight's shift. The hospital only opens after the museum closes, and 15 patients are already waiting.",intro2:"They've been famous for centuries and now they'd like to look… a little better. They are sorted into 4 levels, from easy to Boss: keep them happy to level up. Each one holds a request form. Some want bigger, some want smaller, and some forbid you to touch certain things.",intro3:"Your job: read the form, pick up the scalpel (your mouse), and make them beautiful before 6 am. The clock only runs while you are in the operating room.",start:"Start my shift",
+back:"← Waiting room",reqL:"Request form",toolsL:"Instruments",size:"Blade size",str:"Pressure",zoneB:"Target zone",undo:"Undo",reset:"Reset",rand:"Random",live:"Come alive",cmp:"Hold to compare",finish:"Finish makeover",prevP:"← Previous",nextP:"Next →",
+keys:"Shortcuts: 1–6 switch tools · [ ] blade size · Ctrl+Z undo · hold Space to compare · Esc back. Bloat, pucker and twirl get stronger the longer you hold.",
+tools:["Push","Bloat","Pucker","Twirl left","Twirl right","Restore"],zoneDo:"Operate here",zoneNo:"Do not touch",
+before:"Before",after:"After",op:"BEAUTIFIED",save:"Save before/after",redo:"Redo this case",fee:"Fee",restart:"Restart from Night 1",nextNight:n=>`On to Night ${n} →`,nightL:n=>`Night ${n}`,nightSub:"Start-of-night notice",nightT:n=>`Night ${n} begins`,nightRent:(r,d,t)=>`Tonight's rent: ƒ${r}`+(d?` · Old debt with interest: ƒ${d}`:"")+`. Total due at dawn: ƒ${t}.`,nightCash:m=>`Cash carried over: ƒ${m}. The patients are back with new, harder requests.`,nightTime:t=>`Each case gets only ${t} seconds. If the debt passes 3× the rent, the hospital goes bankrupt.`,mutT:"Tonight's twists:",nightGo:"Start the shift",nightCh:"The endless shift",nightChD:(t)=>`ƒ${t} due before dawn.`,due:"Due",fund:"Fund",perCase:"Per case",mutsL:"Twists",insp:"Inspector",paidT:n=>`Night ${n}: paid in full`,owedT:n=>`Night ${n}: debt carried over`,bankT:"Bankrupt!",settle:(r,d,t,m)=>`Rent ƒ${r}`+(d?` + old debt ƒ${d}`:"")+` = ƒ${t}. Fund at dawn: ƒ${m}.`,paidL:l=>`ƒ${l} left over, carried to the next night.`,owedL:(x,nd)=>`ƒ${x} short. With 20% interest, you owe ƒ${nd} next night.`,bankL:nd=>`A debt of ƒ${nd} is more than 3× the rent. The Board locks the hospital doors.`,survived:n=>`You survived ${n} nights.`,lbNight:n=>`Night ${n}`,camL:"Take the patient’s photo",camSkip:"Skip, see results",camSave:"Save photo",camGo:"See results →",camNote:"If there is no Save button, long-press or right-click the photo to save it.",nameL:"Name on the certificate",music:"Music",baShort:"Save before/after",certT:"CERTIFICATE",certS:"OF ODDBALL SURGERY",certBy:"The Oddball Hospital hereby certifies that",certAnon:"The Night-Shift Doctor",certBody:(n,a,r)=>`has beautified ${n}/${TOT()} patients with an average of ★${a}, earning the title “${r}”.`,certFoot:(m,b,e)=>`Final fund ƒ${m} · ${b} badges${e?` · ${e}`:""}`,certSign:"Director",caseFile:"Makeover case file",lvUpT:"LEVEL UP!",boxHint:"Click the mystery box to open your reward.",lvGo:n=>`Enter Level ${n}`,sealed:"Sealed file. Unlock the level to read it.",lvLock:(n,need)=>`Unlocks at Level ${n}`,lvNeed:(x,need)=>`Needs ★${need} in the previous level (now ★${x})`,lvFinish:n=>`Finish Level ${n} first`,lvHintStars:(n,x,need)=>`Level ${n+1} needs ★${need} in Level ${n}; you have ★${x}. Redo a few Level ${n} cases to earn more stars.`,boss:(t,b)=>b?`Boss: ${t}s left`:`${t}s left`,rewM:v=>`+ƒ${v} bonus`,rewAne:"Anaesthetic: clock turned back 45 minutes",rewIns:"+1 Malpractice insurance",shop:"Supply Cabinet",shopT:"Supply Cabinet",shopSub:m=>`Current fund: <b>ƒ${m}</b> (includes the ƒ500 start-of-shift advance from the Director). Spend now or save for the debt? Your call, doctor. If you are short, beautify more patients to earn fees.`,shut:"Closed",buy:"Buy",owned:"Owned",stock:n=>`In stock: ${n}`,short:m=>`ƒ${m} short`,bought:n=>`Bought: ${n}`,close:"Close cabinet",sat:"Satisfaction",combo:n=>`Combo x${n}`,clockWarn:"5 am already! Dawn is coming, hurry!",timeUp:"6 am. Sunrise, the museum is opening!",leftDawn:k=>` ${k} patients never made it to surgery.`,tipCombo:(n,v)=>`Combo x${n} tip: +ƒ${v}`,tipFast:(t,v)=>`Quick hands (${t}s): +ƒ${v}`,fineL:x=>`Botched case: no fee, patient compensation −ƒ${x}.`,fineDebt:x=>`Not enough cash: ƒ${x} added to the museum debt.`,insUsed:"Malpractice insurance paid out: still 3 stars, combo kept.",badgeNew:n=>`New badge: ${n}`,badgesT:"Badges",lbT:"Doctors’ Hall of Fame",lbNone:"The Hall of Fame only shows when the page is opened in Claude while signed in.",lbEmpty:"Nobody on the Hall of Fame yet. Be the first!",lbRank:r=>`Hall of Fame: you are ranked #${r}.`,someone:"A doctor",locked:"Buy the Gold-plated twirl blades in the Supply Cabinet first.",closed:"The sun is up. Start a new shift to keep playing.",newB:a=>`Badges this shift: ${a}.`,to6:"→ 6:00",walk:"Walked out without paying",decorNew:n=>`New in the waiting room: ${n}`,debtFrom:"Museum Board of Management",debtAddr:"Ground floor · Right above your heads",debtT:"Notice of Overdue Rent",debt1:"Dear Oddball Hospital,",debt2:"Your rent for the basement is 214 years overdue. Total owed: ƒ5,000.",debt3:"Deadline: before the museum opens tomorrow morning. If it is not paid in full, we will repossess the basement and return all 15 portraits to their old faces.",debt4:"P.S. Should you earn ƒ7,000 or more, we would be willing to… sell you the whole museum.",debtSign:"Head of the Board",debtOk:"Understood, back to work",debtBar:"Museum debt",dawnL:"Sent at dawn",fundL:"Final fund",seeWall:"See the Post-op Wall",verm:"Vermeer's IOU: still unpaid.",sigPS:"P.S. Security cameras caught a tiny signature in the corner of every portrait: JIUHAN × MIDJOURNEY V9.",total:"Hospital fund",iou:"IOU",paint:"Paid in art",hush:"Double, plus a note: you saw nothing",toHall:"Waiting room",nextCase:"Next patient →",
+wallT:"Post-op Wall",newShift:"New shift",saveWall:"Save certificate",keepGoing:"Keep working",
+prog:(n,a,m)=>`Beautified <b>${n}/${TOT()}</b> · <b>ƒ${m.toLocaleString("en-US")}</b>`+(n?` · avg <b>★${a}</b>`:""),waiting:"Waiting",nothing:"You haven't touched the patient yet!",extra:" …But why is the rest of my face warped too?",
+mirror:n=>`${n} is checking the mirror before surgery.`,swap:(n,j)=>`${j} took ${n}'s seat. The waiting room is chaos.`,stare:n=>`${n} is staring at you hopefully.`,
+newsL:"Breaking news from the Museum",news:"This morning, 15 portraits in the museum's storage woke up with new faces. Security cameras caught only one signature in the corner: JIUHAN × MIDJOURNEY V9.",left:k=>`${k} patients still waiting. The museum opens soon, hurry up doctor!`,none:"No surgeries yet. The wall is bare.",
+ranks:[["Renaissance Surgeon","Golden hands, worthy of a chapel ceiling."],["Impressionist Surgeon","Looks great from a distance."],["Cubist Surgeon","Patients aren't sure which way their faces point."],["Surrealist Surgeon","Your scalpel is… melting."]],
+redoQ:"Start over for all 15 patients?",saved:"Image saved.",noSave:"Saving isn't available here.",fileWall:"Oddball-Surgeon-Certificate.jpg"}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const KEY="fac-v1";let st={lang:"vi",ops:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ops)st=s}catch(e){}
+st.inv=st.inv||{};st.badges=st.badges||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let lang=st.lang;const L=()=>UI[lang];const li=a=>a[lang==="vi"?0:1];
+const row=$('#row'),toastEl=$('#toast');
+const tq=[];let tBusy=false;function toast(m){if(tq.includes(m))return;tq.push(m);if(!tBusy)nextT()}
+function nextT(){const m=tq.shift();if(!m){tBusy=false;return}tBusy=true;toastEl.textContent=m;toastEl.classList.add('on');setTimeout(()=>{toastEl.classList.remove('on');setTimeout(nextT,350)},2700)}
+const srcOf=i=>st.ops[D[i].id]?st.ops[D[i].id].img:`img/${D[i].id}.jpg`;
+const starStr=n=>"★".repeat(n)+"☆".repeat(5-n);
+
+function renderRow(){
+ const firstP=D.findIndex((p,i)=>present(i));row.innerHTML=D.map((p,i)=>{if(!present(i))return '';const nn=NN(),Lx=nn>1?-1:LV.findIndex(v=>v.a===i),c=Lx>=0?LV[Lx]:null,o=st.ops[p.id],un=unlocked(lvOf(i));
+  return (nn>1&&i===firstP?`<div class="ch" data-l="0"><small>${L().nightL(nn)}</small><h2>${L().nightCh}</h2><p>${L().nightChD(fmt(dueNow()))}</p></div>`:"")+(c?`<div class="ch" data-l="${Lx}"><small>Level ${Lx+1}${Lx===3?" · Boss":""}</small><h2>${li(c.n)}</h2><p>${li(c.d)}</p></div>`:"")+
+  `<article class="art${o?" done":""}${un?"":" locked"}" data-i="${i}"><div class="lamp"></div>${nn>1&&st.insp===p.id?`<span class="insp">${L().insp}</span>`:""}
+  <button class="frame" aria-label="${esc(p.n)}"><div class="mat"><img src="${srcOf(i)}" alt="${esc(p.n)}" loading="${i<4?"eager":"lazy"}" style="animation-delay:-${(i*1.7)%6}s"></div><div class="lockm"><span><b>Level ${lvOf(i)+1}</b>${L().lvLock(lvOf(i)+1)}</span></div><div class="stamp">${L().op}<span class="stars">${o?starStr(o.s):""}</span></div></button>
+  <div class="plaque"><h3>${esc(p.n)}</h3><div>${p.y} · ${li(p.mv)}</div></div>
+  <div class="clip"><b>${L().reqL}</b><q>${nn>1?reqText(p.id):un?li(p.r):L().sealed}</q><div class="f">${nn>1?reqTip(p.id):un?li(p.f):"· · ·"}</div></div></article>`}).join('');
+ arts=[...row.querySelectorAll('.art')];arts.forEach(a=>io.observe(a));req();renderLv()}
+let arts=[];
+const earned=()=>Object.values(st.ops).reduce((s,o)=>s+(o.fee||0)+(o.tip||0),0);
+const fines=()=>Object.values(st.ops).reduce((s,o)=>s+(o.fine||0),0);
+const money=()=>earned()+(st.adv??500)+(st.bonus||0)-(st.spent||0)-fines();
+const fineOf=i=>Math.round(BASE[i]*(NN()>1?Math.pow(1.2,NN()-1):(i>=12?1.5:1))*.3/10)*10;
+function renderProg(){const tc=$('#testChip');if(tc)tc.hidden=!st.cheat;const bn=$('#bNN');if(bn){const S=st.settle;bn.hidden=!(st.ended&&S);if(S)bn.textContent=S.bank?L().restart:L().nextNight(S.n+1)}if(typeof renderLv==='function')renderLv();const v=Object.values(st.ops);const a=v.length?(v.reduce((s,o)=>s+o.s,0)/v.length).toFixed(1):0;const due=dueNow();$('#prog').innerHTML=L().prog(v.length,a,money())+(st.debt?` · ${L().debtBar} <span class="bar${money()>=due?' full':''}"><i style="width:${Math.min(100,money()/due*100)}%"></i></span>`:'')}
+function renderDecor(){const m=earned();DEC.forEach(d=>document.querySelectorAll('.'+d[1]).forEach(e=>e.classList.toggle('on',m>=d[0])))}
+function applyLang(){document.documentElement.lang=lang;$('#lhT').textContent=L().t;const dd=new Date();$('#lDate').textContent=dd.toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#hT').textContent=L().t;$('#hS').textContent=L().s;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=L()[e.dataset.t];if(typeof v==="string")e.textContent=v});
+ $('#bLang').textContent=lang==="vi"?"EN":"VI";$('#iLang').textContent=lang==="vi"?"English":"Tiếng Việt";
+ renderTools();renderRow();renderProg();renderDecor();const dt=new Date().toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'});$('#dDate').textContent=dt;$('#eDate').textContent=dt;$('#dStamp').innerHTML=stampSVG(RING,'QUÁ HẠN','OVERDUE');if($('#dawn').classList.contains('on'))openDawn();renderClock();updZoneBtn();if($('#shop').classList.contains('on'))renderShop();if(cur>=0)fillSide();if($('#wall').classList.contains('on'))openWall()}
+function setLang(){lang=lang==="vi"?"en":"vi";st.lang=lang;save();applyLang()}
+$('#bLang').onclick=setLang;$('#iLang').onclick=setLang;
+$('#iSeal').onclick=()=>{ensureAC();play('seal-break',.9);setTimeout(()=>play('paper',.7),250);$('#intro').classList.add('open');$('#iGo').focus({preventScroll:true})};
+$('#iGo').onclick=()=>{$('#intro').classList.remove('on');row.focus({preventScroll:true})};
+
+/* scrolling */
+let tgt=null,wr=0;
+row.addEventListener('wheel',e=>{const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(!d)return;e.preventDefault();
+ const max=row.scrollWidth-row.clientWidth;tgt=Math.max(0,Math.min(max,(tgt??row.scrollLeft)+d*(e.deltaMode===1?40:1.4)));
+ if(!wr)wr=requestAnimationFrame(function go(){const dd=tgt-row.scrollLeft;if(Math.abs(dd)<1){row.scrollLeft=tgt;tgt=null;wr=0;return}row.scrollLeft+=dd*.18;wr=requestAnimationFrame(go)})},{passive:false});
+function step(d){const c=row.scrollLeft+row.clientWidth/2;let best=0,bd=1e9;arts.forEach((a,i)=>{const m=a.offsetLeft+a.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i}});arts[Math.max(0,Math.min(arts.length-1,best+d))].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+$('#bPrev').onclick=()=>step(-1);$('#bNext').onclick=()=>step(1);
+
+/* tilt */
+let mx=innerWidth/2,my=innerHeight/2,raf=0;
+function tilt(){raf=0;for(const a of arts){const f=a.querySelector('.frame'),r=f.getBoundingClientRect();if(r.right<0||r.left>innerWidth)continue;
+ const k=a.classList.contains('stare')?2:1,dx=Math.max(-1,Math.min(1,(mx-(r.left+r.width/2))/innerWidth)),dy=Math.max(-1,Math.min(1,(my-(r.top+r.height/2))/innerHeight));
+ f.style.transform=`rotateY(${dx*12*k}deg) rotateX(${-dy*7*k}deg)`}}
+function req(){if(!raf)raf=requestAnimationFrame(tilt)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;req()});row.addEventListener('scroll',req,{passive:true});
+
+/* waiting-room antics */
+const seen=new Set(),gone=new Set();
+const io=new IntersectionObserver(es=>{for(const en of es){const a=en.target,i=+a.dataset.i;
+ if(en.isIntersecting){if(gone.has(i)){gone.delete(i);if(!st.ops[D[i].id]&&unlocked(lvOf(i))&&Math.random()<.3)antic(a,i)}seen.add(i)}
+ else if(seen.has(i)){gone.add(i);a.classList.remove('mirror','stare');a.querySelector('img').src=srcOf(i)}}},{root:row,threshold:.35});
+function antic(a,i){if(document.querySelector('.ov.on')||studio.classList.contains('on'))return;const t=Math.floor(Math.random()*3),n=D[i].n;
+ if(t===0){let j;do{j=Math.floor(Math.random()*D.length)}while(j===i);a.querySelector('img').src=srcOf(j);toast(L().swap(n,D[j].n));play('chair-scrape',.7)}
+ else if(t===1){a.classList.add('mirror');toast(L().mirror(n));play('whisper',.5)}else{a.classList.add('stare');req();toast(L().stare(n));play('whisper',.5)}}
+
+/* sound */
+let ac=null,sfxOn=true,musOn=false,tick=0;
+function ensureAC(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+const SN=["amb-surgery", "amb-tense", "amb-waiting", "badge", "bell-5am", "cabinet", "chair-scrape", "cheer-applause", "clock-22", "coins-big", "coins-small", "door-slam", "fail", "giftbox", "knock", "levelup", "paper", "pen-sign", "power-off", "register", "rooster", "seal-break", "shutter", "stamp", "tick", "timeup", "tool-bloat", "tool-pucker", "tool-push", "tool-restore", "tool-twirl", "undo", "v-happy-1", "v-happy-gasp", "v-happy-giggle", "v-hmm", "v-ouch-female", "whisper"];const RAW={},SFX={},DCD={};
+SN.forEach(n=>fetch('snd/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)RAW[n]=b}).catch(()=>{}));
+function decode(n){if(!DCD[n])DCD[n]=ac.decodeAudioData(RAW[n].slice(0)).then(b=>{SFX[n]=b}).catch(()=>{});return DCD[n]}
+function play(n,vol=1,loop=false,rate=1){if(!sfxOn||!ac)return null;if(!SFX[n]){if(RAW[n]&&!loop){decode(n).then(()=>{if(SFX[n])play(n,vol,false,rate)});return{pending:1}}if(RAW[n])decode(n);return null}
+ const s=ac.createBufferSource();s.buffer=SFX[n];s.loop=loop;s.playbackRate.value=rate;const g=ac.createGain();g.gain.value=vol;s.connect(g).connect(ac.destination);s.start();return{s,g}}
+function stopLoop(h,fade=.15){if(!h||!h.s)return;try{h.g.gain.setTargetAtTime(0,ac.currentTime,fade/3);h.s.stop(ac.currentTime+fade+.1)}catch(e){}}
+let toolH=null,tickH=null;const TS=['tool-push','tool-bloat','tool-pucker','tool-twirl','tool-twirl','tool-restore'];
+addEventListener('pointerdown',()=>{if(sfxOn||musOn){ensureAC();if(ac)SN.forEach(n=>{if(RAW[n])decode(n)})}},{passive:true});
+function note(f,dur,vol,type){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(vol,ac.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+dur);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+dur+.05)}
+const ARP=[523,659,784,659,587,698,880,698,523,659,784,988,880,784,659,587];
+setInterval(()=>{if(!musOn||!ac)return;tick++;if(!studio.classList.contains('on'))note(ARP[tick%ARP.length],.5,.04,'triangle')},420);
+function coinSyn(n){if(!sfxOn||!ac)return;n=Math.max(1,Math.min(8,n));for(let k=0;k<n;k++)setTimeout(()=>{const p=1+(Math.random()-.5)*.1;note(1976*p,.08,.06,'square');setTimeout(()=>note(2637*p,.22,.05,'square'),50)},k*90)}
+function registerSyn(){if(!sfxOn||!ac)return;note(1568,.05,.06,'square');setTimeout(()=>{note(2093,.06,.06,'square');note(3136,.35,.04,'triangle')},70);coin(3)}
+function complain(){if(!sfxOn||!ac)return;const t=ac.currentTime;[[0,170,135],[.3,215,120]].forEach(([d,f0,f1])=>{const o=ac.createOscillator(),v=ac.createOscillator(),vg=ac.createGain(),g=ac.createGain(),bp=ac.createBiquadFilter();
+ o.type='sawtooth';o.frequency.setValueAtTime(f0,t+d);o.frequency.linearRampToValueAtTime(f1,t+d+.26);v.frequency.value=22;vg.gain.value=9;v.connect(vg).connect(o.frequency);
+ bp.type='bandpass';bp.frequency.value=750;bp.Q.value=1.6;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.16,t+d+.04);g.gain.exponentialRampToValueAtTime(.0001,t+d+.28);
+ o.connect(bp).connect(g).connect(ac.destination);o.start(t+d);v.start(t+d);o.stop(t+d+.32);v.stop(t+d+.32)})}
+function applause(dur){if(!ac)return;const n=Math.floor(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let e=0;for(let i=0;i<n;i++){if(Math.random()<.0035)e=1;e*=.9984;d[i]=(Math.random()*2-1)*e*Math.min(1,(n-i)/(n*.45))*.6}
+ const s=ac.createBufferSource();s.buffer=b;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=1100;const g=ac.createGain();g.gain.value=.3;s.connect(hp).connect(g).connect(ac.destination);s.start()}
+function cheerSyn(){if(!sfxOn||!ac)return;[523,659,784,1046,1318].forEach((f,k)=>setTimeout(()=>note(f,.45,.07,'triangle'),k*90));setTimeout(()=>applause(1.5),250)}
+function coin(n){if(!play(n<=3?'coins-small':'coins-big',.8))coinSyn(n)}
+function register(){if(!play('register',.8))registerSyn()}
+function cheer(){confetti();if(!play('cheer-applause',.6))cheerSyn()}
+function fanfare(good){good?cheer():(play('fail',.7)||complain())}
+let amb=null,ambName=null;
+function setAmb(n,vol){if(n===ambName)return;if(amb)stopLoop(amb,1.2);amb=null;ambName=n;if(n){const h=play(n,0,true);if(h&&h.s){h.g.gain.setTargetAtTime(vol,ac.currentTime,.6);amb=h}else ambName=null}}
+function updAmb(){if(!sfxOn||!ac){setAmb(null);return}const on=studio.classList.contains('on'),tense=on&&((bossLeft!=null&&bossLeft<=15)||(st.clk||0)>=420);setAmb(on?(tense?'amb-tense':'amb-surgery'):'amb-waiting',on?.35:.28)}
+setInterval(updAmb,700);
+function voice(k){const fem=cur>=0&&D[cur].id==='15';if(k==='hit'||k==='gentle'){if(!(fem&&play('v-ouch-female',.9)))complain()}else if(k==='wrong')complain();else if(k==='good')play(Math.random()<.5?'v-happy-1':'v-happy-giggle',.8);else if(k==='perfect')play('v-happy-gasp',.9);else if(k==='idle')play('v-hmm',.9)}
+const cf=document.createElement('canvas');cf.id='confetti';document.body.append(cf);
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const W=cf.width=innerWidth,H=cf.height=innerHeight,x=cf.getContext('2d');
+ const ps=Array.from({length:120},()=>({x:W/2+(Math.random()-.5)*W*.35,y:H*.32,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,r:Math.random()*7+5,c:['#d4a84b','#e2483d','#5fe0a8','#f3ede0','#5fb4d6'][Math.floor(Math.random()*5)],a:Math.random()*6}));
+ let t=0;cf.style.display='block';(function f(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+  if(++t<120)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);cf.style.display='none'}})()}
+$('#bSound').onclick=e=>{sfxOn=!sfxOn;e.currentTarget.setAttribute('aria-pressed',sfxOn);if(sfxOn)ensureAC()};
+$('#bMusic').onclick=e=>{musOn=!musOn;e.currentTarget.setAttribute('aria-pressed',musOn);if(musOn)ensureAC()};
+
+/* ============ OPERATING ROOM (liquify) ============ */
+const studio=$('#studio'),cv=$('#cv'),ring=$('#ring'),stage=$('#stage'),zoneEl=$('#zone');
+const IW=1000,IH=1418,AR=IH/IW,NX=110,NY=Math.round(110*AR);
+const gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,premultipliedAlpha:false});
+let cur=-1,disp=new Float32Array(NX*NY*2),undo=[],store={},tool=0,live=false,cmp=false,showZone=true;const t0=performance.now();
+const P=new Float32Array(NX*NY*2);
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=(j*NX+i)*2;P[k]=i/(NX-1);P[k+1]=j/(NY-1)*AR}
+const ICO=['<path d="M4 12h12M12 6l6 6-6 6"/>','<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>','<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>','<path d="M18 12a6 6 0 1 1-3-5.2M15 3v4h4"/>','<path d="M6 12a6 6 0 1 0 3-5.2M9 3v4H5"/>','<path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/>'];
+const lockedT=i=>(i===3||i===4)&&!st.inv.twirl;
+function renderTools(){$('#tools').innerHTML=ICO.map((s,i)=>`<button class="tool${lockedT(i)?' locked':''}" data-t2="${i}" aria-pressed="${i===tool}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s}</svg><span>${L().tools[i]}</span></button>`).join('')}
+function setTool(i){if(lockedT(i)){toast(L().locked);return}tool=i;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t2===i))}
+$('#tools').onclick=e=>{const b=e.target.closest('.tool');if(b)setTool(+b.dataset.t2)};
+const rSize=$('#rSize'),rStr=$('#rStr');
+rSize.oninput=()=>{$('#oSize').value=rSize.value;ringSize()};rStr.oninput=()=>{$('#oStr').value=rStr.value};
+
+let prog,bufD,tex,nIdx,uT,uL,uC;
+if(gl){
+ const vs=`#version 300 es
+ in vec2 p;in vec2 d;uniform float A,T,L,C;out vec2 uv;
+ void main(){vec2 dd=d*(1.0+L*0.35*sin(T*1.7+p.y*5.0));vec2 w=L*0.006*vec2(sin(T*2.3+p.y*19.0),cos(T*1.9+p.x*15.0));
+  vec2 q=p+(dd+w)*(1.0-C);uv=vec2(q.x,q.y/A);gl_Position=vec4(p.x*2.0-1.0,1.0-p.y/A*2.0,0,1);}`;
+ const fs=`#version 300 es
+ precision mediump float;in vec2 uv;uniform sampler2D s;out vec4 o;void main(){o=texture(s,clamp(uv,0.0,1.0));}`;
+ const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+ const bp=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferData(gl.ARRAY_BUFFER,P,gl.STATIC_DRAW);
+ let l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ bufD=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bufD);gl.bufferData(gl.ARRAY_BUFFER,disp,gl.DYNAMIC_DRAW);
+ l=gl.getAttribLocation(prog,'d');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ const I=[];for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,d=c+1;I.push(a,b,c,b,d,c)}
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW);nIdx=I.length;
+ tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.uniform1f(gl.getUniformLocation(prog,'A'),AR);uT=gl.getUniformLocation(prog,'T');uL=gl.getUniformLocation(prog,'L');uC=gl.getUniformLocation(prog,'C');gl.clearColor(0,0,0,1);
+}
+let dirty=true;
+function draw(){if(!gl)return;if(dirty){gl.bindBuffer(gl.ARRAY_BUFFER,bufD);gl.bufferSubData(gl.ARRAY_BUFFER,0,disp);dirty=false}
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(uT,(performance.now()-t0)/1000);gl.uniform1f(uL,(live||(mut('wobble')&&!exporting))?1:0);gl.uniform1f(uC,cmp?1:0);gl.drawElements(gl.TRIANGLES,nIdx,gl.UNSIGNED_INT,0)}
+function fit(){const r=stage.getBoundingClientRect();const aw=r.width-60,ah=r.height-70;const h=Math.max(100,Math.min(ah,aw*AR)),w=h/AR;
+ cv.style.width=w+'px';cv.style.height=h+'px';const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ringSize();placeZone();draw()}
+new ResizeObserver(()=>{if(studio.classList.contains('on'))fit()}).observe(stage);
+function placeZone(){if(cur<0)return;const p=D[cur],cr=cv.getBoundingClientRect(),sr=stage.getBoundingClientRect(),z=p.z;
+ zoneEl.style.left=(cr.left-sr.left+z[0]*cr.width)+'px';zoneEl.style.top=(cr.top-sr.top+z[1]*cr.height)+'px';zoneEl.style.width=((z[2]-z[0])*cr.width)+'px';zoneEl.style.height=((z[3]-z[1])*cr.height)+'px';
+ zoneEl.className=p.m==="avoid"?"avoid":"";zoneEl.querySelector('span').textContent=p.m==="avoid"?L().zoneNo:L().zoneDo;zoneVis();placeZones()}
+
+function sampleD(src,x,y,out){let fx=x*(NX-1),fy=y/AR*(NY-1);fx=Math.max(0,Math.min(NX-1.001,fx));fy=Math.max(0,Math.min(NY-1.001,fy));
+ const i=fx|0,j=fy|0,u=fx-i,v=fy-j,k=(j*NX+i)*2,k2=k+NX*2;
+ out[0]=(src[k]*(1-u)+src[k+2]*u)*(1-v)+(src[k2]*(1-u)+src[k2+2]*u)*v;out[1]=(src[k+1]*(1-u)+src[k+3]*u)*(1-v)+(src[k2+1]*(1-u)+src[k2+3]*u)*v}
+const tmp=[0,0];
+function apply(t,cx,cy,r,s,dx,dy){if(mut('dull'))s*=.5;const old=disp.slice(),r2=r*r;
+ const i0=Math.max(0,Math.floor((cx-r)*(NX-1))),i1=Math.min(NX-1,Math.ceil((cx+r)*(NX-1))),j0=Math.max(0,Math.floor((cy-r)/AR*(NY-1))),j1=Math.min(NY-1,Math.ceil((cy+r)/AR*(NY-1)));
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=(j*NX+i)*2,px=P[k],py=P[k+1],ex=px-cx,ey=py-cy,q2=ex*ex+ey*ey;if(q2>=r2)continue;
+  const f=(1-q2/r2)**2;let qx,qy;
+  if(t===5){disp[k]=old[k]*(1-.12*s*f);disp[k+1]=old[k+1]*(1-.12*s*f);continue}
+  if(t===0){qx=px-dx*f*s;qy=py-dy*f*s}
+  else if(t===1||t===2){const m=1+(t===1?-1:1)*.045*s*f;qx=cx+ex*m;qy=cy+ey*m}
+  else{const a=(t===3?1:-1)*.07*s*f,c=Math.cos(a),sn=Math.sin(a);qx=cx+ex*c-ey*sn;qy=cy+ex*sn+ey*c}
+  sampleD(old,qx,qy,tmp);disp[k]=qx-px+tmp[0];disp[k+1]=qy-py+tmp[1]}
+ dirty=true;satDirty=true}
+
+let down=false,last=null,pos=null;
+const toImg=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
+const brushR=()=>rSize.value/IW;
+function ringSize(){const d=brushR()*2*cv.getBoundingClientRect().width;ring.style.width=ring.style.height=d+'px'}
+function pushUndo(){undo.push(disp.slice());if(undo.length>30)undo.shift();$('#aUndo').disabled=false}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);down=true;stopLoop(toolH);toolH=play(TS[tool],.45,true);pushUndo();last=pos=toImg(e);lastAct=performance.now();saidIdle=false;if(+rStr.value>80&&!saidGentle){saidGentle=true;say('gentle')}});
+cv.addEventListener('pointermove',e=>{const sr=stage.getBoundingClientRect();ring.style.display='block';ring.style.left=(e.clientX-sr.left)+'px';ring.style.top=(e.clientY-sr.top)+'px';
+ pos=toImg(e);if(mut('shaky')){pos[0]+=(Math.random()-.5)*.014;pos[1]+=(Math.random()-.5)*.014}if(mut('dark')){const cr=cv.getBoundingClientRect();darkEl.style.setProperty('--dx',(e.clientX-sr.left)+'px');darkEl.style.setProperty('--dy',(e.clientY-sr.top)+'px')}if(down&&tool===0&&last){const mr=mut('mirror')?-1:1,dx=(pos[0]-last[0])*mr,dy=pos[1]-last[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(brushR()*.25)));
+  for(let s=1;s<=n;s++)apply(0,last[0]+dx*s/n,last[1]+dy*s/n,brushR(),rStr.value/100*1.6,dx/n,dy/n)}last=pos});
+const up=()=>{down=false;last=null;stopLoop(toolH);toolH=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>ring.style.display='none');
+let looping=false;
+function startLoop(){if(!looping&&studio.classList.contains('on')){looping=true;requestAnimationFrame(loop)}}
+function loop(){if(!studio.classList.contains('on')){looping=false;return}
+ try{if(!gameTick()){if(down&&tool>0&&pos)apply(tool,pos[0],pos[1],brushR(),rStr.value/100);zoneVis();draw()}}catch(err){console.error(err)}
+ requestAnimationFrame(loop)}
+
+function fillSide(){const p=D[cur];$('#sName').textContent=p.n;$('#sSub').textContent=`${p.y} · ${li(p.mv)}`;$('#sReq').textContent=NN()>1?reqText(p.id):li(p.r);$('#sTip').textContent=NN()>1?reqTip(p.id):li(p.tip);placeZone()}
+function open(i){if(!gl){toast('WebGL2 ✕');return}
+ if(st.ended){toast(L().closed);return}
+ if(!unlocked(lvOf(i))){toast(lvHint());return}
+ if(cur>=0)store[cur]=disp;cur=i;disp=store[i]||new Float32Array(NX*NY*2);undo=[];$('#aUndo').disabled=true;dirty=true;fillSide();caseInit();
+ const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);draw()};im.src=`img/${D[i].id}.jpg`;
+ if(!studio.classList.contains('on')){studio.classList.add('on');document.body.style.overflow='hidden';requestAnimationFrame(()=>{fit();startLoop()})}else{fit();startLoop()}}
+function close(){stopLoop(toolH);toolH=null;stopLoop(tickH);tickH=null;if(cur>=0)store[cur]=disp;save();studio.classList.remove('on');document.body.style.overflow='';const a=artOf(cur);if(a){a.scrollIntoView({inline:'center',block:'nearest'});a.querySelector('.frame').focus({preventScroll:true})}}
+row.addEventListener('click',e=>{const f=e.target.closest('.frame');if(!f)return;if(st.ended){openDawn();return}open(+f.closest('.art').dataset.i)});
+$('#close').onclick=close;const stepP=d=>{let k=cur;for(let j=0;j<D.length;j++){k=(k+d+D.length)%D.length;if(present(k))return open(k)}};$('#sPrev').onclick=()=>stepP(-1);$('#sNext').onclick=()=>stepP(1);
+$('#aUndo').onclick=()=>{play('undo',.6);usedUndo=true;satDirty=true;if(undo.length){disp=undo.pop();dirty=true}$('#aUndo').disabled=!undo.length};
+$('#aReset').onclick=()=>{play('undo',.6);usedUndo=true;satDirty=true;pushUndo();disp=new Float32Array(NX*NY*2);dirty=true};
+$('#aRand').onclick=()=>{pushUndo();const n=4+Math.floor(Math.random()*4);
+ for(let k=0;k<n;k++){const t=[1,1,2,3,4][Math.floor(Math.random()*5)],x=.25+Math.random()*.5,y=(.2+Math.random()*.55)*AR,r=.08+Math.random()*.14,reps=6+Math.floor(Math.random()*10);for(let q=0;q<reps;q++)apply(t,x,y,r,.8)}};
+$('#aLive').onclick=e=>{live=!live;e.currentTarget.setAttribute('aria-pressed',live)};
+$('#aZone').onclick=e=>{showZone=!showZone;e.currentTarget.setAttribute('aria-pressed',showZone)};
+const aCmp=$('#aCmp');aCmp.addEventListener('pointerdown',()=>cmp=true);aCmp.addEventListener('pointerup',()=>cmp=false);aCmp.addEventListener('pointerleave',()=>cmp=false);
+
+let exporting=false;function renderAt(w,h){const ow=cv.width,oh=cv.height,Lv=live,C=cmp;cv.width=w;cv.height=h;live=false;cmp=false;exporting=true;draw();exporting=false;live=Lv;cmp=C;return()=>{cv.width=ow;cv.height=oh;draw()}}
+function zs(z,inside){let mx=0,n=0,c=0;for(let k=0;k<P.length;k+=2){const x=P[k],y=P[k+1]/AR,ins=x>=z[0]&&x<=z[2]&&y>=z[1]&&y<=z[3];if(ins===inside){const m=Math.hypot(disp[k],disp[k+1]);if(m>mx)mx=m;if(m>.015)c++;n++}}return{mx,fr:n?c/n:0}}
+let lastRes=null;
+function finish(force){const p=D[cur],zi=zs(p.z,true),zo=zs(p.z,false);
+ const none=Math.max(zi.mx,zo.mx)<.006;if(none&&!force){toast(L().nothing);return}bossLeft=null;stopLoop(tickH);tickH=null;stopLoop(toolH);toolH=null;$('#oBoss').hidden=true;
+ let good,s,extra=false,ins=false,ev=null;
+ const G=DIFF[lvOf(cur)];
+ if(NN()>1){ev=evalReq(p.id);s=ev.s;good=s>=4}else
+ if(p.m==="avoid"){good=zi.mx<G.av;s=good?(zo.mx>=G.g?5:4):1}
+ else if(p.m==="any"){good=zi.fr>=G.fr;s=good?5:(zi.fr>=G.fr*.5?3:2)}
+ else{good=zi.mx>=G.g;s=good?(zi.mx>=G.p?5:4):2;if(good&&zo.mx>G.spill){s--;extra=true}}
+ if(none){good=false;s=1;extra=false}
+ if(CHT.force){s=CHT.force;good=s>=4;extra=false;if(ev)ev={s,hit:false,over:false,v:100};CHT.force=0}
+ if(!good&&(st.inv.ins||0)>0){st.inv.ins--;s=Math.max(s,3);ins=true}
+ const dur=Math.round((performance.now()-caseT0)/1000);
+ const back=renderAt(600,Math.round(600*AR));const img=cv.toDataURL('image/jpeg',.86);back();
+ const e0=earned(),fail=s<=2,fee=fail?0:feeOf(cur,s);let fine=0,fdebt=0;
+ if(fail){const F=fineOf(cur),cash=Math.max(0,money());fine=Math.min(F,cash);fdebt=F-fine;if(fdebt)st.owed=(st.owed||0)+fdebt}
+ if(s>=4)st.combo=Math.min(5,(st.combo||0)+1);else if(!ins)st.combo=0;
+ const nom=Math.round(BASE[cur]*s/5/10)*10,tc=st.combo>=2?Math.round(nom*.1*st.combo/10)*10:0,tf=s>=4?(dur<15?100:dur<25?50:0):0;
+ st.ops[p.id]={s,img,fee,tip:tc+tf,paid:good,fine};st.clk=Math.min(480,(st.clk||0)+5);save();
+ lastRes={i:cur,good,s,extra,img,fee,tc,tf,dur,ins,combo:st.combo,ev,fine,fdebt};const e1=earned();
+ const nd=DEC.filter(d=>e0<d[0]&&e1>=d[0]);renderDecor();if(nd.length)toast(L().decorNew(nd.map(d=>li(d[2])).join(', ')));
+ const a=artOf(cur);if(a){a.classList.add('done');a.querySelector('img').src=img;a.querySelector('.stamp .stars').textContent=starStr(s)}renderProg();renderClock();
+ badgesCase({p,s,good,dur});openCam()}
+$('#aDone').onclick=()=>finish(false);
+function showResult(){const r=lastRes,p=D[r.i];setTimeout(()=>play('stamp',.8),350);fanfare(r.good);const got=r.fee+r.tc+r.tf;if(got>0)setTimeout(()=>coin(Math.ceil(got/150)),650);$('#rT').textContent=p.n;$('#rB').src=`img/${p.id}.jpg`;$('#rA').src=r.img;$('#rS').textContent=starStr(r.s);
+ $('#rQ').textContent=r.ev?reactText(r.ev):li(r.good?p.ok:p.bad)+(r.extra?L().extra:"");$('#rW').textContent=`${p.n} · ${NN()>1?reqText(p.id):li(p.r)}`;const pm=PAY[p.id];
+ const pm2=NN()>1?null:pm;$('#rF').innerHTML=`<span>${L().fee}</span><b>${pm2==='paint'?(r.good?L().paint:L().walk):pm2==='iou'&&r.s>2?L().iou+' ƒ'+fmt(Math.round(BASE[r.i]*r.s/5/10)*10):'ƒ'+fmt(r.fee)}</b>${pm2==='hush'?`<small>${L().hush}</small>`:''}${NN()>1&&st.insp===p.id?`<small>${L().insp}: ${r.s>=4?'×2':'ƒ0'}</small>`:''}${r.tc?`<small style="color:#1f6b3a">${L().tipCombo(r.combo,fmt(r.tc))}</small>`:''}${r.tf?`<small style="color:#1f6b3a">${L().tipFast(r.dur,fmt(r.tf))}</small>`:''}${r.ins?`<small>${L().insUsed}</small>`:''}${r.fine||r.fdebt?`<small style="color:#b3261e;font-weight:700">${L().fineL(fmt(r.fine+r.fdebt))}${r.fdebt?' '+L().fineDebt(fmt(r.fdebt)):''}</small>`:''}`;$('#result').classList.add('on')}
+function maybeDebt(){if(!st.debt&&Object.keys(st.ops).length>=3){st.debt=1;save();renderProg();$('#debt').classList.add('on');play('paper',.7);setTimeout(()=>play('stamp',.8),600);return true}return false}
+$('#dOk').onclick=()=>$('#debt').classList.remove('on');
+$('#rRedo').onclick=()=>{$('#result').classList.remove('on');maybeDebt()};
+$('#rHall').onclick=()=>{$('#result').classList.remove('on');close();if(Object.keys(st.ops).length===TOT()&&!st.ended){st.debt=1;save();renderProg();openDawn()}else if(!maybeDebt())showLvUp()};
+function nextIdx(){const ok=k=>present(k)&&!st.ops[D[k].id]&&unlocked(lvOf(k));for(let k=cur+1;k<D.length;k++)if(ok(k))return k;for(let k=0;k<D.length;k++)if(ok(k))return k;return -1}
+$('#rNext').onclick=()=>{$('#result').classList.remove('on');
+ if(Object.keys(st.ops).length===TOT()){close();st.debt=1;save();renderProg();openDawn();return}
+ if(showLvUp())return;const m=nextIdx();if(m<0){close();toast(lvHint());return}open(m);maybeDebt()};
+function settleNight(){const n=NN(),R=rent(n),d=st.owed||0,due=R+d,m=money();let paid,left=0,nd=0,bank=false,key;
+ if(n===1){key=endKey();paid=key!=='lost';left=key==='saved'?m:Math.max(0,m-due);if(!paid)nd=Math.round((due-m)*1.2/10)*10}
+ else{paid=m>=due;if(paid)left=m-due;else{nd=Math.round((due-m)*1.2/10)*10;bank=nd>3*R}}
+ return{n,R,d,due,m,paid,left,nd,bank,key}}
+function openDawn(){const n=Object.keys(st.ops).length;
+ if(!st.ended){st.ended=1;st.newB=[];st.settle=settleNight();const k=st.settle.key||'x';badgesEnd(k,n);badgesNight(st.settle);save();const v=Object.values(st.ops);const av=v.length?v.reduce((t,o)=>t+o.s,0)/v.length:0;submitScore(st.settle.m,av,k).then(()=>loadLB(null,$('#e4b'),st.settle.m))}else loadLB(null,$('#e4b'),st.settle?st.settle.m:money());
+ const S=st.settle;let T,a1,a2,stp;
+ if(S.n===1){const E=END[S.key];T=li(E[0]);a1=(lang==='vi'?E[1][0]:E[1][1])(S.m);a2=li(E[2]);stp=E[3]}
+ else{T=S.bank?L().bankT:S.paid?L().paidT(S.n):L().owedT(S.n);a1=L().settle(fmt(S.R),S.d?fmt(S.d):0,fmt(S.due),fmt(S.m));a2=S.bank?L().bankL(fmt(S.nd)):S.paid?L().paidL(fmt(S.left)):L().owedL(fmt(S.due-S.m),fmt(S.nd));stp=S.bank?['PHÁ SẢN','BANKRUPT']:S.paid?['ĐÃ TRẢ','PAID']:['GHI NỢ','IOU']}
+ $('#eT').textContent=T;$('#e1').textContent=a1;$('#e2').textContent=a2+(n<TOT()?L().leftDawn(TOT()-n):'');
+ const nb=(st.newB||[]).map(id=>li(BADGES.find(b=>b[0]===id)[1]));$('#e4').textContent=(nb.length?L().newB(nb.join(', '))+' ':'')+L().survived(S.bank?S.n-1:S.n);
+ $('#e3').textContent=(S.n===1&&st.ops['08']?L().verm+' ':'')+L().sigPS;$('#eM').textContent='ƒ'+fmt(S.m);const r=rank();$('#eR').textContent=r?r[0][0]:'';$('#eStamp').innerHTML=stampSVG(RING,stp[0],stp[1]);
+ $('#eNext').hidden=S.bank;renderProg();$('#eNext').textContent=L().nextNight(S.n+1);$('#dawn').classList.add('on');if(S.bank)play('door-slam',.9);else{play('rooster',.8);if(!S.paid&&S.key!=='saved')setTimeout(()=>play('pen-sign',.7),1500)}setTimeout(()=>play('stamp',.8),900);fanfare(!S.bank&&(S.paid||S.key==='saved'))}
+$('#eNext').onclick=()=>{$('#dawn').classList.remove('on');startNight(NN()+1)};
+$('#eWall').onclick=()=>{$('#dawn').classList.remove('on');openWall()};
+$('#eNew').onclick=()=>{$('#dawn').classList.remove('on');newShift()};
+
+
+/* post-op wall */
+function rank(){const v=Object.values(st.ops);if(!v.length)return null;const a=v.reduce((s,o)=>s+o.s,0)/v.length;return [L().ranks[a>=4.5?0:a>=3.5?1:a>=2.5?2:3],a]}
+function openWall(){const r=rank(),n=Object.keys(st.ops).length;
+ $('#wRank').innerHTML=(r?`<b>${r[0][0]}</b><span>${r[0][1]} · ★${r[1].toFixed(1)}</span>`:`<span>${L().none}</span>`)+`<span>${L().total}: <b style="font-size:inherit">ƒ${money().toLocaleString()}</b></span>`;
+ $('#wNews').innerHTML=st.ended&&st.settle?`<b>${L().newsL}</b>${esc($('#eT').textContent||'')} ${L().survived(st.settle.bank?st.settle.n-1:st.settle.n)} ${NN()===1?L().news:''}`:`<b>${L().newsL}</b>${NN()>1?L().nightL(NN())+' · ':''}${L().left(TOT()-n)}`;
+ $('#wGrid').innerHTML=D.map((p,i)=>{if(!present(i))return '';const o=st.ops[p.id];return `<div class="cell${o?"":" no"}"><img src="${srcOf(i)}" alt="${esc(p.n)}"><div>${esc(p.n)}</div><div class="stars">${o?starStr(o.s):L().waiting}</div>${o&&dl?`<button class="mini" data-ba="${i}">${L().baShort}</button>`:""}</div>`}).join('');
+ $('#wClose').textContent=st.ended&&st.settle?(st.settle.bank?L().keepGoing:L().nextNight(st.settle.n+1)):L().keepGoing;renderBadges();wName.placeholder=L().certAnon;wName.value=st.docName||'';renderCert();loadLB($('#wLB'),null,null);
+ $('#wall').classList.add('on')}
+$('#bWall').onclick=openWall;$('#wClose').onclick=()=>{$('#wall').classList.remove('on');if(st.ended&&st.settle)openDawn()};
+let armed=false;
+$('#wReset').onclick=e=>{if(!armed){armed=true;e.currentTarget.textContent=L().redoQ;setTimeout(()=>{armed=false;e.currentTarget.textContent=L().newShift},4000);return}
+ armed=false;$('#wall').classList.remove('on');newShift()};
+
+/* downloads */
+let dl=null;
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d;if(d){$('#wSave').hidden=false}}).catch(()=>{})}catch(e){}
+function saveBlob(name,blob){if(!dl)return;dl.save({filename:name,data:blob}).then(()=>toast(L().saved)).catch(err=>{if(err&&err.code!=='declined')toast(L().noSave)})}
+const safe=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 ]/g,'').replace(/ +/g,'-');
+$('#wGrid').onclick=e=>{const b=e.target.closest('[data-ba]');if(!b)return;const i=+b.dataset.ba;baCard(i).then(bl=>{if(bl)saveBlob(`${safe(D[i].n)}-before-after.jpg`,bl)})};
+$('#wSave').onclick=async()=>{const c=await certCanvas();c.toBlob(b=>saveBlob(L().fileWall,b),'image/jpeg',.92)};
+
+addEventListener('keydown',e=>{
+ if(document.querySelector('.ov.on')){if(e.key==='Escape'){['#result','#wall','#debt'].forEach(q=>$(q).classList.remove('on'))}return}
+ if(!studio.classList.contains('on')){if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}return}
+ if(e.key==='Escape')close();else if(e.key>='1'&&e.key<='6')setTool(+e.key-1);
+ else if(e.key==='['){rSize.value=+rSize.value-15;rSize.oninput()}else if(e.key===']'){rSize.value=+rSize.value+15;rSize.oninput()}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){$('#aUndo').click();e.preventDefault()}
+ else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){cmp=true;e.preventDefault()}});
+addEventListener('keyup',e=>{if(e.code==='Space')cmp=false});
+
+/* ============ EXPORTS ============ */
+const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
+function stampData(ring,a,b){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs><g fill="#c0281f" stroke="#c0281f" opacity=".9"><circle cx="100" cy="100" r="94" fill="none" stroke-width="6"/><circle cx="100" cy="100" r="58" fill="none" stroke-width="3"/><text font-family="Be Vietnam Pro,Arial,sans-serif" font-weight="700" font-size="14" letter-spacing="1" stroke="none"><textPath href="#rp">${ring}</textPath></text><text x="100" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="${a.length>8?17:22}" stroke="none">${a}</text><text x="100" y="122" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${b.length>9?11:14}" stroke="none">${b}</text></g></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function wrap(x,t,cx,y,maxW,lh){const w=t.split(' ');let line='',out=[];w.forEach(word=>{const tt=line?line+' '+word:word;if(x.measureText(tt).width>maxW&&line){out.push(line);line=word}else line=tt});if(line)out.push(line);out.forEach((l,k)=>x.fillText(l,cx,y+k*lh));return out.length}
+const FS='"Playfair Display",Georgia,serif',FB='"Be Vietnam Pro",Arial,sans-serif',FH='"Dancing Script",cursive';
+async function baCard(i){const p=D[i],o=st.ops[p.id];if(!o)return null;const W=1600,H=1300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#f3ede0';x.fillRect(0,0,W,H);x.fillStyle='#e2483d';x.fillRect(0,0,W,14);
+ x.fillStyle='#e2483d';x.fillRect(80,60,22,66);x.fillRect(58,82,66,22);
+ x.fillStyle='#1b1d1a';x.font=`900 46px ${FS}`;x.fillText(L().t,150,100);x.font=`500 22px ${FB}`;x.fillStyle='#6b5c40';x.fillText(`${L().caseFile} · ${clockStr()} · ${new Date().toLocaleDateString(lang==='vi'?'vi-VN':'en-GB')}`,152,134);
+ x.textAlign='right';x.font=`900 50px ${FS}`;x.fillStyle='#1b1d1a';x.fillText(p.n,W-80,100);x.font=`500 22px ${FB}`;x.fillStyle='#6b5c40';x.fillText(`${p.y} · ${li(p.mv)}`,W-80,134);x.textAlign='left';
+ const[b4,af,stp]=await Promise.all([loadImg(`img/${p.id}.jpg`),loadImg(o.img),loadImg(stampData('BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦',L().op.split(' ')[0]==='ĐÃ'?'ĐÃ LÀM':'BEAUTI-',L().op.split(' ')[0]==='ĐÃ'?'ĐẸP':'FIED'))]);
+ const iw=600,ih=Math.round(600*AR),y0=190;[[b4,140,L().before,-1.5],[af,W-140-iw,L().after,1.5]].forEach(([im,x0,lab,rot])=>{x.save();x.translate(x0+iw/2,y0+ih/2);x.rotate(rot*Math.PI/180);x.shadowColor='rgba(0,0,0,.25)';x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle='#fff';x.fillRect(-iw/2-18,-ih/2-18,iw+36,ih+84);x.shadowColor='transparent';if(im)x.drawImage(im,-iw/2,-ih/2,iw,ih);x.fillStyle='#1b1d1a';x.font=`700 30px ${FH}`;x.textAlign='center';x.fillText(lab,0,ih/2+50);x.restore()});
+ x.fillStyle='#a3332a';x.font=`900 80px ${FS}`;x.textAlign='center';x.fillText('→',W/2,y0+ih/2+20);
+ if(stp){x.save();x.translate(W-140-110,y0+ih-40);x.rotate(-.2);x.drawImage(stp,-110,-110,220,220);x.restore()}
+ const yb=y0+ih+130;x.fillStyle='#b07a12';x.font=`28px ${FB}`;x.fillText(starStr(o.s),W/2,yb);
+ x.fillStyle='#1b1d1a';x.font=`italic 700 30px ${FS}`;wrap(x,'“'+li(o.paid?p.ok:p.bad)+'”',W/2,yb+50,1200,40);
+ x.font=`500 20px ${FB}`;x.fillStyle='#6b5c40';x.fillText('JIUHAN × MIDJOURNEY V9 · '+L().t,W/2,H-34);x.textAlign='left';
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
+async function certCanvas(){const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createRadialGradient(W/2,H/2,100,W/2,H/2,W*.7);g.addColorStop(0,'#fbf6e8');g.addColorStop(1,'#eadcb8');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#8a6420';x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);x.strokeStyle='#d4a84b';x.lineWidth=3;x.strokeRect(56,56,W-112,H-112);x.setLineDash([2,8]);x.strokeRect(70,70,W-140,H-140);x.setLineDash([]);
+ [[56,56],[W-56,56],[56,H-56],[W-56,H-56]].forEach(([a,b])=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle='#a3332a';x.fillRect(-14,-14,28,28);x.fillStyle='#d4a84b';x.fillRect(-7,-7,14,14);x.restore()});
+ x.textAlign='center';x.fillStyle='#e2483d';x.fillRect(W/2-11,104,22,60);x.fillRect(W/2-30,123,60,22);
+ x.fillStyle='#6b5c40';x.font=`600 24px ${FB}`;x.fillText(L().t.toUpperCase(),W/2,205);
+ x.fillStyle='#1b1d1a';x.font=`900 86px ${FS}`;x.fillText(L().certT,W/2,300);x.fillStyle='#a3332a';x.font=`italic 700 40px ${FS}`;x.fillText(L().certS,W/2,355);
+ x.fillStyle='#3a3226';x.font=`500 26px ${FB}`;x.fillText(L().certBy,W/2,420);
+ const nm=(st.docName||'').trim();x.fillStyle='#1f2a5a';x.font=`700 72px ${FH}`;x.fillText(nm||L().certAnon,W/2,505);x.fillStyle='#8a6420';x.fillRect(W/2-360,522,720,2);
+ const v=Object.values(st.ops),n=v.length,a=n?(v.reduce((t,o)=>t+o.s,0)/n).toFixed(1):'0',r=rank();
+ x.fillStyle='#2a2418';x.font=`500 27px ${FB}`;wrap(x,L().certBody(n,a,r?r[0][0]:L().ranks[3][0]),W/2,575,1150,38);
+ x.fillStyle='#6b5c40';x.font=`500 22px ${FB}`;x.fillText(L().certFoot(fmt(money()),st.badges.length,L().survived(st.settle&&st.ended?(st.settle.bank?st.settle.n-1:st.settle.n):NN()-1||1)),W/2,660);
+ const ims=await Promise.all(D.map((p,i)=>loadImg(srcOf(i))));const tw=78,th=Math.round(tw*AR),gap=8,tot=15*tw+14*gap,x0=(W-tot)/2,ty=700;
+ ims.forEach((im,i)=>{const xx=x0+i*(tw+gap);x.fillStyle='#d4a84b';x.fillRect(xx-3,ty-3,tw+6,th+6);if(im){x.save();if(!st.ops[D[i].id])x.filter='grayscale(1) brightness(.45)';x.drawImage(im,xx,ty,tw,th);x.restore()}});
+ const yb=ty+th+120;x.textAlign='left';x.fillStyle='#3a3226';x.font=`500 22px ${FB}`;x.fillText(new Date().toLocaleDateString(lang==='vi'?'vi-VN':'en-GB',{day:'numeric',month:'long',year:'numeric'}),150,yb);x.fillRect(150,yb-34,300,1.5);
+ x.textAlign='right';x.fillStyle='#1f2a5a';x.font=`700 60px ${FH}`;x.fillText('Jiu Han',W-150,yb-40);x.fillStyle='#3a3226';x.font=`500 22px ${FB}`;x.fillText(L().certSign,W-150,yb);
+ const stp=await loadImg(stampData('BỆNH VIỆN QUÁI NHÂN ✦ THE ODDBALL HOSPITAL ✦','CHỨNG NHẬN','CERTIFIED'));if(stp){x.save();x.translate(W/2,yb-6);x.rotate(-.18);x.drawImage(stp,-105,-105,210,210);x.restore()}
+ if(st.cheat){const ts=await loadImg(stampData('CHẾ ĐỘ THỬ ✦ TEST MODE ✦ CHẾ ĐỘ THỬ ✦','BẢN THỬ','TEST'));if(ts){x.save();x.translate(250,250);x.rotate(-.3);x.drawImage(ts,-110,-110,220,220);x.restore()}}
+ x.textAlign='center';x.fillStyle='#8a7a5a';x.font=`500 17px ${FB}`;x.fillText('JIUHAN × MIDJOURNEY V9',W/2,H-84);
+ return c}
+async function renderCert(){try{const c=await certCanvas();$('#wCert').src=c.toDataURL('image/jpeg',.85)}catch(e){}}
+
+/* ============ ENDLESS NIGHTS ============ */
+const NN=()=>st.night||1;
+const CNT=n=>n<2?15:([8,7,6,5,5,5][n-2]||4);
+const rent=n=>Math.round(5000*Math.pow(1.3,n-1)*(n<2?1:CNT(n)/15)/100)*100;
+const TOT=()=>NN()>1&&st.today?st.today.length:15;
+const present=i=>NN()<2||!st.today||st.today.includes(D[i].id);
+const artOf=i=>row.querySelector(`.art[data-i="${i}"]`);
+const dueNow=()=>rent(NN())+(st.owed||0);
+const nightT=()=>[90,70,45,40,35][NN()-2]||30;
+const mut=k=>NN()>1&&(st.muts||[]).includes(k);
+const darkEl=$('#dark'),zonesEl=$('#zones');
+const REG={
+"01":{eye:[.15,.3,.8,.46],nose:[.4,.42,.62,.56],mouth:[.42,.54,.65,.64],ear:[.7,.27,.86,.46],hair:[.1,.1,.75,.3],stache:[.3,.62,.95,.98]},
+"02":{eye:[.3,.33,.72,.43],nose:[.42,.38,.62,.53],mouth:[.32,.54,.62,.67],ear:[.66,.28,.85,.5],chin:[.15,.68,.8,.95],hair:[.1,.08,.85,.3]},
+"03":{eye:[.35,.44,.72,.54],nose:[.44,.48,.64,.62],mouth:[.44,.62,.66,.7],hair:[.1,0,.95,.36],stache:[.3,.7,.95,1]},
+"04":{eye:[.38,.48,.78,.57],nose:[.48,.52,.7,.7],mouth:[.42,.7,.72,.8],chin:[.2,.8,.85,1],ear:[.78,.3,1,.6],hair:[.05,0,.95,.3]},
+"05":{eye:[.42,.36,.88,.46],nose:[.58,.42,.82,.66],mouth:[.55,.8,.82,.9],hair:[0,.05,1,.34],stache:[.12,.66,1,.8]},
+"06":{eye:[.1,.43,.72,.54],nose:[.34,.46,.62,.6],stache:[.22,.6,.88,.72],mouth:[.38,.72,.78,.82],hair:[0,.05,1,.42]},
+"07":{eye:[.33,.4,.75,.5],nose:[.4,.44,.62,.6],stache:[.2,.62,.78,1],hair:[0,.08,1,.36]},
+"08":{eye:[.28,.43,.72,.53],nose:[.44,.47,.64,.6],mouth:[.38,.61,.66,.7],chin:[.28,.71,.75,.84],ear:[.18,.44,.3,.6],hair:[0,.04,.95,.38]},
+"09":{eye:[.22,.53,.68,.63],nose:[.28,.6,.56,.75],mouth:[.42,.8,.68,.88],hair:[0,.04,.95,.4]},
+"10":{eye:[.42,.38,.88,.48],nose:[.66,.42,.88,.6],mouth:[.62,.62,.88,.7],stache:[.1,.72,.95,1],hair:[.1,.13,.95,.36]},
+"11":{eye:[.25,.46,.72,.56],nose:[.42,.56,.66,.7],mouth:[.38,.76,.68,.86],stache:[.1,.88,.95,1],ear:[.08,.5,.26,.66],hair:[.05,0,.9,.42]},
+"12":{eye:[.42,.44,.8,.55],nose:[.48,.56,.72,.7],mouth:[.42,.74,.7,.84],stache:[.25,.86,.95,1],ear:[.08,.38,.36,.7],hair:[.05,.04,.95,.36]},
+"13":{eye:[.22,.28,.82,.39],nose:[.42,.4,.88,.6],mouth:[.32,.72,.72,.82],chin:[.25,.84,.75,.97],ear:[0,.34,.22,.56],hair:[.1,0,.9,.25]},
+"14":{eye:[.25,.36,.78,.46],nose:[.4,.42,.62,.5],stache:[.2,.5,.85,.58],mouth:[.35,.59,.66,.69],chin:[.3,.7,.72,.86],ear:[.08,.42,.3,.62],hair:[0,.08,1,.34]},
+"15":{eye:[.28,.47,.96,.56],nose:[.4,.56,.64,.67],mouth:[.6,.68,.96,.8],chin:[.4,.82,.82,.98],ear:[0,.48,.22,.66],hair:[.2,0,.85,.34]}};
+const RN={eye:['mắt','eyes'],nose:['mũi','nose'],mouth:['miệng','mouth'],ear:['tai','ear'],chin:['cằm','chin'],hair:['tóc','hair'],stache:['ria','moustache']};
+const BEARD=new Set(['01','03','07','10']);const rn=(id,r)=>li(r==='stache'&&BEARD.has(id)?['râu','beard']:RN[r]);
+const DIRS={u:[0,-1,'lên trên','upward'],d:[0,1,'xuống dưới','downward'],l:[-1,0,'sang trái','to the left'],r:[1,0,'sang phải','to the right']};
+const TPL={big:[['Làm {r} to ra giùm.','Make my {r} bigger.'],['{R} tôi nhỏ quá, phóng to lên!','My {r} is too small. Blow it up!']],
+ small:[['Thu {r} nhỏ lại giùm.','Shrink my {r}, please.'],['{R} tôi to quá, hóp lại đi.','My {r} is way too big. Shrink it.']],
+ pull:[['Kéo {r} {d} một chút.','Pull my {r} {d} a little.'],['{R} lệch quá, kéo {d} cho tôi.','My {r} sits wrong, pull it {d}.']],
+ twirl:[['Xoắn {r} cho nghệ thuật hơn.','Give my {r} an artistic twist.'],['{R} cần một vòng xoáy, như tranh của tôi.','My {r} needs a swirl, like my paintings.']]};
+const ACT={big:['Phồng','Bloat'],small:['Hóp','Pucker'],pull:['Đẩy','Push'],twirl:['Xoắn','Twirl']};
+const JOIN=[' Và ',' And also '],FORB=['Nhưng đừng đụng vào {r}!','But don\'t touch my {r}!'],EXACT=['Vừa đủ thôi, quá tay là tôi kiện.','Just enough. Overdo it and I\'ll sue.'];
+const FLAV={"12":['Lần này tôi trả tiền mặt, thật đấy.','I\'ll pay cash this time, really.'],"10":['Tôi đã phác ý tưởng này từ năm 1490.','I sketched this idea back in 1490.'],"13":['Càng lệch càng nghệ thuật.','The more lopsided, the more art.'],"14":['Vũ trụ đang chờ kết quả.','The universe awaits the result.'],"15":['Và nhớ: lông mày là của tôi.','And remember: the eyebrow is mine.'],"07":['Tôi chỉ muốn nhìn rõ hơn một chút.','I just want to see a little more clearly.'],"09":['Bức tự họa thứ 81 trông cả vào bác sĩ.','Self-portrait number 81 depends on you.'],"11":['Xong rồi tôi sẽ dát vàng.','I\'ll gild it afterwards.'],"08":['Viện phí… cho tôi nợ đến tuần sau nhé?','The fee… can I owe you till next week?'],"01":['Gọn như giấy cắt là được.','Neat as a paper cut-out will do.'],"02":['Đây không phải là một yêu cầu. Nhưng làm đi.','This is not a request. But do it.'],"06":['Nhanh lên, có người đang tìm tôi.','Hurry, someone is looking for me.'],"04":['NÓI TO LÊN, TÔI KHÔNG NGHE!','SPEAK UP, I CAN\'T HEAR!'],"05":['Nhớ làm tôi đẹp hơn Dalí.','Make sure I look better than Dalí.'],"03":['Lần này đừng để Salon nổi giận.','Don\'t let the Salon get angry this time.']};
+const REACT={ok:[['Đúng ý tôi! Bác sĩ có tay nghề đấy.','Exactly what I wanted! You have real skill.'],['Tôi sẽ giới thiệu bác sĩ cho cả trường phái.','I\'ll recommend you to my whole art movement.'],['Đẹp hơn cả tranh tôi vẽ.','Better than my own paintings.']],
+ mid:[['Tạm được… nhưng chưa đủ như tôi muốn.','Not bad… but not quite what I wanted.'],['Một nửa yêu cầu thôi à? Tôi trả một nửa lời khen.','Only half my request? Half a compliment, then.']],
+ bad:[['Đây không phải điều tôi nhờ!','This is not what I asked for!'],['Tôi sẽ viết đánh giá một sao.','I\'m writing a one-star review.'],['Lần sau tôi đi bệnh viện khác.','Next time I\'m going elsewhere.']],
+ hit:[['Tôi đã dặn ĐỪNG ĐỤNG VÀO mà!','I said DON\'T TOUCH IT!']],over:[['Quá tay rồi bác sĩ ơi!','You overdid it, doctor!']]};
+const MUTS={dark:[['Mất điện','Blackout'],['Chỉ thấy quanh con trỏ.','You only see around the cursor.']],wobble:[['Bệnh nhân cựa quậy','Fidgety patients'],['Mặt lắc trong lúc mổ.','Faces wobble during surgery.']],shaky:[['Tay run','Shaky hands'],['Nét kéo bị rung.','Your strokes jitter.']],dull:[['Dao cùn','Dull blades'],['Lực tay chỉ còn một nửa.','Pressure is halved.']],mirror:[['Gương ngược','Mirror mix-up'],['Đẩy sang phải, ảnh chạy sang trái.','Push right, the image moves left.']],insp:[['Thanh tra đột xuất','Surprise inspection'],['Một bệnh nhân được chấm gấp đôi: từ 4★ trả x2, dưới 4★ không trả.','One patient counts double: 4★+ pays ×2, below 4★ pays nothing.']]};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const boxHit=(a,b)=>!(a[2]<=b[0]||b[2]<=a[0]||a[3]<=b[1]||b[3]<=a[1]);
+function genReq(id,n){const R=REG[id],keys=Object.keys(R).sort(()=>Math.random()-.5),k=n<4?1:n<7?2:3,t=[];
+ for(const r of keys){if(t.length>=k)break;if(t.some(x=>boxHit(R[x.r],R[r])))continue;let a=pick(['big','small','pull','twirl']);if(r==='hair'&&a==='twirl')a='pull';t.push({r,a,d:pick(['u','d','l','r']),ti:Math.floor(Math.random()*2),ex:n>=5&&Math.random()<.4})}
+ let f=null;if(n>=3&&Math.random()<.55){const cand=keys.filter(r=>!t.some(x=>x.r===r)&&!t.some(x=>boxHit(R[x.r],R[r])));if(cand.length)f=cand[0]}
+ return{t,f}}
+function pickMuts(n){const k=n<7?1:n<9?2:3;return Object.keys(MUTS).sort(()=>Math.random()-.5).slice(0,k)}
+function fillT(tpl,r,d,id){const nm=rn(id,r);return tpl.replace('{R}',nm.charAt(0).toUpperCase()+nm.slice(1)).replace('{r}',nm).replace('{d}',d?li([DIRS[d][2],DIRS[d][3]]):'')}
+function reqText(id){const q=(st.reqs||{})[id];if(!q)return'';let out=q.t.map(x=>fillT(li(TPL[x.a][x.ti]),x.r,x.a==='pull'?x.d:null,id)).join(li(JOIN));
+ if(q.f)out+=' '+fillT(li(FORB),q.f,null,id);if(q.t.some(x=>x.ex))out+=' '+li(EXACT);return out+' '+li(FLAV[id])}
+function reqTip(id){const q=(st.reqs||{})[id];if(!q)return'';return q.t.map(x=>`${li(ACT[x.a])}${x.a==='pull'?' '+li([DIRS[x.d][2],DIRS[x.d][3]]):''}: ${rn(id,x.r)}`).join(' · ')+(q.f?` · ${L().zoneNo}: ${rn(id,q.f)}`:'')}
+function GN(){const k=Math.min(1.6,1+.1*(NN()-1));return{g:.02*k,p:.045*k,hi:.045*k*1.6,av:.009/k}}
+function metric(z,a,d){const cx=(z[0]+z[2])/2,cy=(z[1]+z[3])/2*AR,v=[];
+ for(let k=0;k<P.length;k+=2){const x=P[k],y=P[k+1]/AR;if(x<z[0]||x>z[2]||y<z[1]||y>z[3])continue;const dx=disp[k],dy=disp[k+1];let val;
+  if(a==='pull'){const D2=DIRS[d];val=-(dx*D2[0]+dy*D2[1])}else{const ux=P[k]-cx,uy=P[k+1]-cy,l=Math.hypot(ux,uy);if(l<.004)continue;const nx=ux/l,ny=uy/l;
+   val=a==='big'?-(dx*nx+dy*ny):a==='small'?(dx*nx+dy*ny):Math.abs(dx*-ny+dy*nx)}v.push(val)}
+ if(!v.length)return 0;v.sort((p,q)=>q-p);return Math.max(0,v[Math.floor(v.length*.1)])}
+function maxIn(z){let m=0;for(let k=0;k<P.length;k+=2){const x=P[k],y=P[k+1]/AR;if(x<z[0]||x>z[2]||y<z[1]||y>z[3])continue;const h=Math.hypot(disp[k],disp[k+1]);if(h>m)m=h}return m}
+function evalReq(id){const q=st.reqs[id],R=REG[id],G=GN();let pass=0,perf=0,over=false,rs=0;
+ q.t.forEach(x=>{const sc=metric(R[x.r],x.a,x.d),o=x.ex&&sc>G.hi,ok=sc>=G.g&&!o,pf=x.ex?(sc>=G.p*.8&&!o):sc>=G.p;if(o)over=true;if(ok)pass++;if(pf)perf++;rs+=o?.3:Math.min(1,sc/(x.ex?G.p*.8:G.p))});
+ const hit=!!q.f&&maxIn(R[q.f])>=G.av,n=q.t.length;let s;
+ if(hit)s=1;else if(pass===n)s=perf===n?5:4;else s=pass*2>=n&&pass>0?3:2;
+ return{s,hit,over,v:hit?0:Math.round(rs/n*100)}}
+function reactText(e){const k=e.hit?'hit':e.over&&e.s<4?'over':e.s>=4?'ok':e.s===3?'mid':'bad';return li(pick(REACT[k]))}
+function zoneVis(){const v=((showZone&&st.inv.lens)||CHT.metrics)&&!cmp;zoneEl.style.display=v&&NN()<2?'block':'none';zonesEl.style.display=v&&NN()>1?'block':'none'}
+function placeZones(){if(cur<0||NN()<2){zonesEl.innerHTML='';return}const id=D[cur].id,q=st.reqs[id],R=REG[id],cr=cv.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+ const box=(z,lab,cls)=>`<div class="zn ${cls}" style="left:${cr.left-sr.left+z[0]*cr.width}px;top:${cr.top-sr.top+z[1]*cr.height}px;width:${(z[2]-z[0])*cr.width}px;height:${(z[3]-z[1])*cr.height}px"><span>${lab}</span></div>`;
+ zonesEl.innerHTML=q.t.map(x=>box(R[x.r],`${li(ACT[x.a])}${x.a==='pull'?' '+li([DIRS[x.d][2],DIRS[x.d][3]]):''} · ${rn(id,x.r)}`,'')).join('')+(q.f?box(R[q.f],`${L().zoneNo} · ${rn(id,q.f)}`,'no'):'');zoneVis()}
+function renderNightBar(){const n=NN(),m=money(),due=dueNow();$('#lvchip').textContent=L().nightL(n);
+ const card=(sm,b,sp,w,cls)=>`<button class="lv ${cls}" data-l="0"><small>${sm}</small><b>${b}</b><span>${sp}</span><i style="width:${w}%"></i></button>`;
+ $('#lvbar').innerHTML=card(L().nightL(n),L().nightCh,`${Object.keys(st.ops).length}/${TOT()}`,Object.keys(st.ops).length/TOT()*100,'cur')+card(L().due,'ƒ'+fmt(due),(st.owed?`ƒ${fmt(rent(n))} + ƒ${fmt(st.owed)}`:''),0,'')+card(L().fund,'ƒ'+fmt(m),'',Math.min(100,m/due*100),m>=due?'dn':'')+card(L().mutsL,(st.muts||[]).map(k=>li(MUTS[k][0])).join(' · '),`${L().perCase}: ${nightT()}s`,0,'')}
+function startNight(n){const S=st.settle||{},b=st.badges,dn=st.docName,inv=st.inv||{};
+ st={lang,cheat:st.cheat,unlockAll:0,night:n,owed:S.paid||S.key==='saved'?0:(S.nd||0),adv:S.left||0,docName:dn,badges:b,inv,ops:{},spent:0,clk:0,combo:0,lvl:3,bonus:0,box:{},debt:1,muts:pickMuts(n),reqs:{}};
+ st.today=D.map(p=>p.id).sort(()=>Math.random()-.5).slice(0,CNT(n)).sort((a,b)=>D.findIndex(p=>p.id===a)-D.findIndex(p=>p.id===b));st.today.forEach(id=>st.reqs[id]=genReq(id,n));if(st.muts.includes('insp'))st.insp=pick(st.today);
+ store={};cur=-1;tool=0;save();applyLang();row.scrollLeft=0;openNightL()}
+function openNightL(){const n=NN();$('#nT').textContent=L().nightT(n);$('#n1').textContent=L().nightRent(fmt(rent(n)),st.owed?fmt(st.owed):0,fmt(dueNow()));
+ $('#n2').textContent=L().nightCash(fmt(money()));$('#n3').textContent=L().nightTime(nightT());$('#nStamp').innerHTML=stampSVG(RING,'ĐÊM '+n,'NIGHT '+n);
+ const ul=$('#nMut');ul.innerHTML='';(st.muts||[]).forEach(k=>{const li2=document.createElement('li');li2.textContent=`${li(MUTS[k][0])}: ${li(MUTS[k][1])}`;ul.append(li2)});
+ $('#nightL').classList.add('on');play('clock-22',.6);setTimeout(()=>play('stamp',.8),800);if(n>=3)award('night3');if(n>=7)award('night7')}
+$('#nGo').onclick=()=>{$('#nightL').classList.remove('on');if(mut('dark'))play('power-off',.7);if(mut('insp'))setTimeout(()=>play('knock',.8),400)};
+function badgesNight(S){if(S.n>1&&S.paid&&S.d)award('debtfree')}
+
+/* ============ CHEATS ============ */
+const CHT={freeze:false,metrics:false,force:0};
+function dbgText(r){const p=D[cur];if(NN()>1&&st.reqs&&st.reqs[p.id]){const q=st.reqs[p.id],R=REG[p.id],G=GN();
+  return q.t.map(x=>`${li(ACT[x.a])}${x.a==='pull'?'·'+x.d:''} ${rn(p.id,x.r)}${x.ex?' (vừa đủ)':''}: ${metric(R[x.r],x.a,x.d).toFixed(3)} / đạt ${G.g.toFixed(3)} · 5★ ${G.p.toFixed(3)}${x.ex?' · trần '+G.hi.toFixed(3):''}`).join('\n')+(q.f?`\nCấm ${rn(p.id,q.f)}: ${maxIn(R[q.f]).toFixed(3)} / ngưỡng ${G.av.toFixed(3)}`:'')}
+ const G=DIFF[lvOf(cur)];return `vùng: max ${r.zi.mx.toFixed(3)} · phủ ${(r.zi.fr*100).toFixed(0)}%\nngoài: max ${r.zo.mx.toFixed(3)}\nđạt ${G.g} · 5★ ${G.p} · tràn ${G.spill} · cấm ${G.av} (${p.m})`}
+function cheatUsed(){if(!st.cheat){st.cheat=1;save();renderProg();toast('Chế độ thử: lượt này không lên Bảng vàng.')}}
+function ckick(){save();renderProg();renderClock();renderRow();renderTools();updZoneBtn();if(cur>=0&&studio.classList.contains('on')){fillSide();satDirty=true}}
+const cheatEl=$('#cheat');
+function buildCheat(){const mo=Object.keys(MUTS).map(k=>`<option value="${k}">${li(MUTS[k][0])}</option>`).join('');
+ cheatEl.innerHTML=`<h3>Cheat · chế độ thử<button data-c="close" aria-label="Đóng">✕</button></h3>
+ <p class="note">Gõ “quainhan” để ẩn/hiện. Dùng bất kỳ cheat nào: lượt này không lên Bảng vàng, giấy chứng nhận có dấu TEST.</p>
+ <h4>1 · Nhảy màn</h4><div class="r"><input id="cN" type="number" min="1" max="30" value="${NN()+1}"><button data-c="night">Đi tới đêm này</button><button data-c="unlock">Mở 4 level (Đêm 1)</button><button data-c="dawn">Sang bình minh ngay</button></div>
+ <h4>2 · Tiền và nợ</h4><div class="r"><button data-c="m1">+ƒ1.000</button><button data-c="m10">+ƒ10.000</button><button data-c="nodebt">Xoá nợ</button><input id="cD" type="number" step="500" value="20000"><button data-c="setdebt">Đặt nợ</button><button data-c="tools">Mở mọi dụng cụ</button></div>
+ <h4>3 · Thời gian</h4><div class="r"><button data-c="freeze" aria-pressed="${CHT.freeze}">Đóng băng đồng hồ</button><button data-c="t5">Tua 05:00</button><button data-c="t559">Tua 05:59</button></div>
+ <h4>4 · Phòng mổ (ca đang mở)</h4><div class="r"><button data-c="s5">Tự động 5★</button><button data-c="s3">3★</button><button data-c="s1">1★</button><button data-c="metrics" aria-pressed="${CHT.metrics}">Hiện số đo thật</button></div>
+ <h4>5 · Biến cố và nội dung</h4><div class="r"><select id="cM">${mo}</select><button data-c="mut">Ép biến cố này</button><button data-c="mutclear">Bỏ biến cố</button><button data-c="reroll">Bốc lại yêu cầu ca đang mở</button><button data-c="ball">Mở hết huy hiệu</button><button data-c="bnone">Xoá huy hiệu</button></div>
+ <p class="note" id="cNote"></p>
+ <h4>6 · Dọn dẹp</h4><div class="r"><button data-c="wipe">Xoá toàn bộ dữ liệu đã lưu</button></div>`}
+function cheatNote(t){const n=$('#cNote');if(n)n.textContent=t}
+let wipeArm=false;
+cheatEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
+ if(c==='close'){cheatEl.classList.remove('on');return}
+ cheatUsed();
+ const inOR=cur>=0&&studio.classList.contains('on');
+ switch(c){
+ case'night':{const n=Math.max(1,Math.min(30,+$('#cN').value||1));document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));if(studio.classList.contains('on'))close();
+  if(n===1){newShift();st.cheat=1;save();renderProg()}else{st.settle={n:n-1,R:rent(n-1),d:0,due:0,m:money(),paid:true,left:Math.max(money(),2000),nd:0,bank:false};startNight(n)}cheatNote(`Đã tới Đêm ${n}.`);break}
+ case'unlock':st.unlockAll=1;ckick();cheatNote('Đã mở 4 level.');break;
+ case'dawn':document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));if(studio.classList.contains('on'))close();st.debt=1;save();renderProg();openDawn();break;
+ case'm1':st.bonus=(st.bonus||0)+1000;ckick();break;
+ case'm10':st.bonus=(st.bonus||0)+10000;ckick();break;
+ case'nodebt':st.owed=0;ckick();cheatNote('Nợ cũ = 0.');break;
+ case'setdebt':st.owed=Math.max(0,+$('#cD').value||0);ckick();cheatNote(`Nợ cũ = ƒ${fmt(st.owed)}.`);break;
+ case'tools':st.inv.lens=1;st.inv.twirl=1;st.inv.ins=(st.inv.ins||0)+3;showZone=true;ckick();cheatNote('Có Kính lúp, Dao xoắn và 3 Bảo hiểm.');break;
+ case'freeze':CHT.freeze=!CHT.freeze;b.setAttribute('aria-pressed',CHT.freeze);break;
+ case't5':st.clk=420;st.warned=0;ckick();break;
+ case't559':st.clk=479;ckick();break;
+ case's5':case's3':case's1':if(!inOR){cheatNote('Mở một bệnh nhân trước.');break}CHT.force=+c.slice(1);finish(true);break;
+ case'metrics':CHT.metrics=!CHT.metrics;b.setAttribute('aria-pressed',CHT.metrics);$('#mDbg').hidden=!CHT.metrics;if(cur>=0)placeZone();satDirty=true;break;
+ case'mut':if(NN()<2){cheatNote('Biến cố chỉ chạy từ Đêm 2.');break}{const k=$('#cM').value;st.muts=[k];if(k==='insp'&&st.today)st.insp=st.today[0];ckick();if(inOR)caseInit();cheatNote(`Biến cố: ${li(MUTS[k][0])}.`)}break;
+ case'mutclear':st.muts=[];darkEl.style.display='none';ckick();break;
+ case'reroll':if(!inOR||NN()<2){cheatNote('Mở một bệnh nhân ở Đêm 2 trở đi.');break}st.reqs[D[cur].id]=genReq(D[cur].id,NN());ckick();placeZone();cheatNote(reqText(D[cur].id));break;
+ case'ball':BADGES.forEach(x=>{if(!st.badges.includes(x[0]))st.badges.push(x[0])});save();cheatNote('Đã mở hết huy hiệu.');break;
+ case'bnone':st.badges=[];save();cheatNote('Đã xoá huy hiệu.');break;
+ case'wipe':if(!wipeArm){wipeArm=true;b.textContent='Bấm lần nữa để xoá thật';setTimeout(()=>{wipeArm=false;b.textContent='Xoá toàn bộ dữ liệu đã lưu'},4000);break}
+  try{localStorage.removeItem(KEY)}catch(err){}st={lang};location.reload();break}
+});
+function toggleCheat(){if(!cheatEl.classList.contains('on'))buildCheat();cheatEl.classList.toggle('on')}
+let kbuf='';addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key&&e.key.length===1){kbuf=(kbuf+e.key.toLowerCase()).slice(-8);if(kbuf==='quainhan'){kbuf='';toggleCheat()}}});
+if(location.hash==='#cheat')setTimeout(toggleCheat,300);
+addEventListener('hashchange',()=>{if(location.hash==='#cheat'&&!cheatEl.classList.contains('on'))toggleCheat()});
+
+/* ============ CAMERA ============ */
+let camBlob=null,camURL=null;
+function openCam(){const c=$('#cam');c.classList.remove('shot-done');camBlob=null;if(camURL){URL.revokeObjectURL(camURL);camURL=null}c.classList.add('on');$('#camShot').focus({preventScroll:true})}
+function shutter(){if(play('shutter',.9))return;if(!sfxOn||!ac)return;const n=Math.floor(ac.sampleRate*.12),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+ const src=ac.createBufferSource();src.buffer=b;const g=ac.createGain();g.gain.value=.5;src.connect(g).connect(ac.destination);src.start();setTimeout(()=>note(3200,.06,.05,'square'),90);setTimeout(()=>note(220,.25,.05,'sine'),140)}
+$('#camShot').onclick=async()=>{ensureAC();shutter();const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ const b=await baCard(lastRes.i);if(!b){closeCam();return}camBlob=b;camURL=URL.createObjectURL(b);$('#camImg').src=camURL;
+ $('#camSave').hidden=!dl;$('#camNote').hidden=!!dl;$('#cam').classList.add('shot-done');$('#camGo').focus({preventScroll:true})};
+$('#camSave').onclick=()=>{if(camBlob)saveBlob(`${safe(D[lastRes.i].n)}-before-after.jpg`,camBlob)};
+function closeCam(){$('#cam').classList.remove('on','shot-done');showResult()}
+$('#camGo').onclick=closeCam;$('#camSkip').onclick=closeCam;
+const wName=$('#wName');let nmT=0;wName.addEventListener('input',()=>{st.docName=wName.value;save();clearTimeout(nmT);nmT=setTimeout(renderCert,300)});
+
+/* ============ LEVELS (Octalysis) ============ */
+const LV=[{a:0,b:4,n:['Thực tập sinh','Intern'],d:['Bệnh nhân nổi tiếng, yêu cầu dễ hiểu, không giới hạn thời gian. Làm quen với dao kéo.','Famous faces, simple requests, no time limit. Get to know your blades.']},
+ {a:4,b:8,n:['Bác sĩ nội trú','Resident'],d:['Mỗi ca 90 giây. Phải mạnh tay và đúng chỗ hơn, cần ★14 để lên cấp.','90 seconds per case. Bolder, more precise work; ★14 to level up.']},
+ {a:8,b:12,n:['Bác sĩ chuyên khoa','Specialist'],d:['Mỗi ca 60 giây. Lan ra ngoài vùng là bị trừ sao, cần ★16 để lên cấp.','60 seconds per case. Spill outside the zone costs stars; ★16 to level up.']},
+ {a:12,b:15,n:['Trưởng khoa','Head of Department'],d:['Ba ca Boss: mỗi ca chỉ có 45 giây, viện phí x1.5.','Three Boss cases: 45 seconds each, fees x1.5.']}];
+const NEEDS=[12,14,16];
+const DIFF=[{g:.02,p:.05,av:.012,fr:.25,spill:.08,t:null},{g:.03,p:.07,av:.009,fr:.32,spill:.05,t:90},{g:.04,p:.09,av:.007,fr:.4,spill:.04,t:60},{g:.05,p:.11,av:.005,fr:.48,spill:.035,t:45}];
+const lvOf=i=>i<4?0:i<8?1:i<12?2:3;
+const lvStars=L=>{let t=0;for(let k=LV[L].a;k<LV[L].b;k++){const o=st.ops[D[k].id];if(o)t+=o.s}return t};
+const lvCount=L=>{let t=0;for(let k=LV[L].a;k<LV[L].b;k++)if(st.ops[D[k].id])t++;return t};
+const lvDone=L=>lvCount(L)===LV[L].b-LV[L].a;
+function unlocked(L){if(NN()>1||st.unlockAll)return true;return L===0||(unlocked(L-1)&&lvDone(L-1)&&lvStars(L-1)>=NEEDS[L-1])}
+function highest(){let h=0;while(h<3&&unlocked(h+1))h++;return h}
+function lvHint(){const h=highest();if(h>=3)return L().closed;return lvDone(h)?L().lvHintStars(h+1,lvStars(h),NEEDS[h]):L().lvFinish(h+1)}
+function renderLv(){if(NN()>1){renderNightBar();return}const h=highest();$('#lvchip').textContent=`Lv${h+1} · ${li(LV[h].n)}`;
+ $('#lvbar').innerHTML=LV.map((v,Lx)=>{const un=unlocked(Lx),n=v.b-v.a,c=lvCount(Lx),sr=lvStars(Lx),cls=!un?'lk':lvDone(Lx)?'dn':'cur';
+  const sub=un?`${c}/${n} · ★${sr}/${n*5}`:(Lx>0&&lvDone(Lx-1)?L().lvNeed(lvStars(Lx-1),NEEDS[Lx-1]):L().lvFinish(Lx));
+  return `<button class="lv ${cls}" data-l="${Lx}"><small>Level ${Lx+1}${Lx===3?' · Boss':''}</small><b>${li(v.n)}</b><span>${sub}</span><i style="width:${un?c/n*100:0}%"></i></button>`}).join('')}
+$('#lvbar').onclick=e=>{const b=e.target.closest('.lv');if(!b)return;const d=row.querySelector(`.ch[data-l="${b.dataset.l}"]`);if(d)row.scrollTo({left:d.offsetLeft-24,behavior:'smooth'})};
+const REW=[['m',200],['m',300],['m',500],['ane'],['ins']];
+let lvTarget=0;
+function rewText(r){return r[0]==='m'?L().rewM(fmt(r[1])):r[0]==='ane'?L().rewAne:L().rewIns}
+function showLvUp(){const h=highest();if(h<=(st.lvl||0))return false;st.lvl=h;save();if(h===3)award('lv4');openLvUp(h);return true}
+function openLvUp(h){lvTarget=h;st.box=st.box||{};$('#lvStamp').innerHTML=stampSVG('BỆNH VIỆN QUÁI NHÂN ✦ LEVEL UP ✦','LEVEL '+(h+1),h===3?'BOSS':'UP');
+ $('#lvName').textContent=li(LV[h].n);$('#lvDesc').textContent=li(LV[h].d);$('#lvGo').textContent=L().lvGo(h+1);
+ const r=st.box[h];$('#lvBox').disabled=!!r;$('#lvBox').classList.toggle('open',!!r);$('#lvRew').textContent=r?rewText(r):'';$('#lvBoxHint').hidden=!!r;$('#lvup').classList.add('on');play('levelup',.8);setTimeout(()=>play('stamp',.8),350);confetti()}
+$('#lvBox').onclick=()=>{const h=lvTarget;st.box=st.box||{};if(st.box[h])return;const r=REW[Math.floor(Math.random()*REW.length)];st.box[h]=r;
+ if(r[0]==='m')st.bonus=(st.bonus||0)+r[1];else if(r[0]==='ane')st.clk=Math.max(0,(st.clk||0)-45);else st.inv.ins=(st.inv.ins||0)+1;
+ play('giftbox',.8);save();if(r[0]==='m')coin(Math.ceil(r[1]/100));else register();$('#lvBox').classList.add('open');$('#lvBox').disabled=true;$('#lvRew').textContent=rewText(r);$('#lvBoxHint').hidden=true;renderProg();renderClock()};
+$('#lvGo').onclick=()=>{$('#lvup').classList.remove('on');renderRow();const k=nextIdx();if(k>=0){open(k);maybeDebt()}else if(studio.classList.contains('on'))close()};
+
+/* ============ GAME LAYER ============ */
+const SAY={hit:[["Á! ĐỪNG ĐỤNG VÀO ĐÓ!","OI! NOT THERE!"],["Chỗ đó cấm mà bác sĩ!","That spot is off limits!"]],
+ good:[["Đúng rồi, chỗ đó!","Yes, right there!"],["Ồ, tôi thấy mình đẹp lên rồi.","Ooh, I feel prettier already."],["Tiếp đi, tiếp đi!","Keep going, keep going!"]],
+ perfect:[["Hoàn hảo! Dừng tay được rồi!","Perfect! You can stop now!"],["Đẹp quá, tôi muốn khóc.","So beautiful I could cry."]],
+ wrong:[["Ơ kìa, chỗ đó tôi đâu có nhờ?","Hey, I didn't ask for that bit!"],["Bác sĩ đọc phiếu yêu cầu chưa vậy?","Did you even read my request form?"]],
+ gentle:[["Nhẹ tay thôi bác sĩ!","Gently, doctor!"],["Ui da! Lực tay mạnh quá!","Ouch! Easy on the pressure!"]],
+hurry:[["Nhanh lên bác sĩ, 10 giây nữa!","Hurry, doctor, 10 seconds left!"],["Thanh tra đang tới!","The inspector is coming!"]],
+ idle:[["Bác sĩ còn đó không?","Doctor? Are you still there?"],["Tôi bắt đầu thấy lạnh rồi…","I'm starting to feel cold…"]]};
+const bub=$('#bubble');let lastSay=0,bt=0;
+function say(k){const now=performance.now();if(now-lastSay<1600)return;lastSay=now;voice(k);const arr=SAY[k],l=arr[Math.floor(Math.random()*arr.length)];
+ bub.textContent=li(l);bub.classList.remove('on');void bub.offsetWidth;bub.classList.add('on');clearTimeout(bt);bt=setTimeout(()=>bub.classList.remove('on'),2300)}
+let bossLeft=null,saidHurry=false,pv=0,satDirty=true,lastSatT=0,lastAct=0,saidIdle=false,saidGentle=false,saidHit=false,caseT0=0,usedUndo=false,lastLoopT=0,lastClkR=0;
+function satCalc(){const p=D[cur],zi=zs(p.z,true),zo=zs(p.z,false);let v;if(NN()>1){const e=evalReq(p.id);return{v:e.v,zi,zo,p:{m:'gen'},G:{av:9},ev:e}}
+ const G=DIFF[lvOf(cur)];
+ if(p.m==='avoid')v=zi.mx>=G.av?0:Math.min(100,zo.mx/G.g*100);
+ else if(p.m==='any')v=Math.min(100,zi.fr/G.fr*100);
+ else{v=Math.min(100,zi.mx/G.p*100);if(zi.mx>=G.g&&zo.mx>G.spill)v-=20}
+ return{v:Math.max(0,Math.round(v)),zi,zo,p,G}}
+function paintSat(v){$('#mPct').textContent=v+'%';const f=$('#mFill');f.style.width=v+'%';f.style.background=v<40?'var(--red)':v<75?'var(--gold)':'#5fe0a8'}
+function updSat(){const r=satCalc(),v=r.v;paintSat(v);if(CHT.metrics)$('#mDbg').textContent=dbgText(r);if(r.ev){if(r.ev.hit){if(!saidHit){saidHit=true;lastSay=0;say('hit')}}else if(r.ev.over)say('wrong');else if(v>=100&&pv<100)say('perfect');else if(v-pv>=20)say('good');pv=v;return}
+ if(r.p.m==='avoid'&&r.zi.mx>=r.G.av){if(!saidHit){saidHit=true;lastSay=0;say('hit')}}
+ else if(v>=100&&pv<100)say('perfect');else if(v-pv>=20)say('good');
+ else if(r.p.m==='more'&&r.zo.mx>r.G.spill)say('wrong');
+ pv=v}
+function caseInit(){stopLoop(tickH);tickH=null;const now=performance.now();bossLeft=NN()>1?nightT():DIFF[lvOf(cur)].t;saidHurry=false;$('#oBoss').hidden=bossLeft==null;if(bossLeft!=null)$('#oBoss').textContent=L().boss(bossLeft,NN()<2&&lvOf(cur)===3);darkEl.style.display=mut('dark')?'block':'none';caseT0=now;lastAct=now;lastLoopT=now;usedUndo=false;saidIdle=false;saidGentle=false;const r=satCalc();pv=r.v;saidHit=r.ev?r.ev.hit:r.p.m==='avoid'&&r.zi.mx>=r.G.av;paintSat(r.v);bub.classList.remove('on');renderClock()}
+function clockStr(){const t=Math.min(480,st.clk||0),mm=(22*60+Math.floor(t))%(24*60);return String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')}
+function renderClock(){const c=clockStr(),w=(st.clk||0)>=420;['#clock','#oClock'].forEach(q=>{const e=$(q);e.innerHTML=`${c} <small>${L().to6}</small>`;e.classList.toggle('warn',w)});
+ const n=st.combo||0;['#combo','#oCombo'].forEach(q=>{const e=$(q);e.textContent=L().combo(n);e.hidden=n<2})}
+function gameTick(){const now=performance.now(),dt=Math.min(.25,(now-(lastLoopT||now))/1000);lastLoopT=now;
+ if(satDirty&&now-lastSatT>250){satDirty=false;lastSatT=now;updSat()}
+ if(!saidIdle&&now-lastAct>12000){saidIdle=true;say('idle')}
+ if(document.querySelector('.ov.on')||st.ended)return false;
+ if(!CHT.freeze)st.clk=(st.clk||0)+dt*(NN()>1?.5:.667);
+ if(now-lastClkR>500){lastClkR=now;renderClock()}
+ if(st.clk>=420&&!st.warned){st.warned=1;toast(L().clockWarn);play('bell-5am',.6)}
+ if(bossLeft!=null){if(!CHT.freeze)bossLeft-=dt;const t=Math.max(0,Math.ceil(bossLeft));$('#oBoss').textContent=L().boss(t,NN()<2&&lvOf(cur)===3);if(bossLeft<=10&&!saidHurry){saidHurry=true;lastSay=0;say('hurry')}if(bossLeft<=10&&!tickH)tickH=play('tick',.55,true);if(bossLeft<=0){bossLeft=null;stopLoop(tickH);tickH=null;play('timeup',.7);finish(true);return true}}
+ if(st.clk>=480){endShift();return true}
+ return false}
+function endShift(){st.clk=480;toast(L().timeUp);$('#result').classList.remove('on');if(studio.classList.contains('on'))close();st.debt=1;save();renderProg();renderClock();openDawn()}
+addEventListener('pagehide',save);
+function updZoneBtn(){$('#aZone').hidden=!st.inv.lens}
+
+/* shop */
+const SHOP=[['lens',300,1,'<circle cx="22" cy="22" r="14" fill="#5fb4d6" fill-opacity=".35" stroke="#d4a84b" stroke-width="5"/><path d="M32 32l14 14" stroke="#d4a84b" stroke-width="7" stroke-linecap="round"/>',['Kính lúp','Magnifier'],['Hiện khung vùng cần mổ (hoặc vùng cấm) trên mặt bệnh nhân.','Shows the target (or forbidden) zone on the patient\'s face.']],
+ ['twirl',400,1,'<path d="M26 26m-4 0a4 4 0 1 1 8 0a9 9 0 1 1-18 0a14 14 0 1 1 28 0a19 19 0 1 1-38 0" fill="none" stroke="#d4a84b" stroke-width="4" stroke-linecap="round"/>',['Dao xoắn mạ vàng','Gold-plated twirl blades'],['Mở khoá Xoắn trái và Xoắn phải.','Unlocks Twirl left and Twirl right.']],
+ ['ane',200,0,'<rect x="16" y="14" width="20" height="30" rx="4" fill="#e9eee9"/><rect x="16" y="26" width="20" height="18" rx="2" fill="#5fe0a8"/><rect x="20" y="6" width="12" height="8" fill="#9aa7a2"/>',['Thuốc tê','Anaesthetic'],['Bệnh nhân ngủ thêm một lúc: lùi đồng hồ 45 phút.','Patients doze off: turns the clock back 45 minutes.']],
+ ['ins',250,0,'<path d="M26 6l16 6v12c0 11-7 18-16 22C17 42 10 35 10 24V12z" fill="#e2483d"/><path d="M19 25l5 5 10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',['Bảo hiểm sai sót','Malpractice insurance'],['Ca hỏng tiếp theo vẫn được 3 sao, giữ combo và khỏi đền bù.','Your next botched case still gets 3 stars, keeps the combo and skips the compensation.']]];
+function renderShop(){const m=money();$('#shSub').innerHTML=L().shopSub(fmt(m));
+ $('#shItems').innerHTML=SHOP.map(it=>{const[k,pr,perm]=it,have=st.inv[k]||0,own=perm&&have,can=m>=pr&&!own&&!st.ended;
+  return `<div class="item"><svg viewBox="0 0 52 52">${it[3]}</svg><div><h3>${li(it[4])}</h3><p>${li(it[5])}</p>${k==='ins'&&have?`<small>${L().stock(have)}</small>`:''}</div><button class="btn${can?' main':''}" data-k="${k}"${can?'':' disabled'}>${own?L().owned:st.ended?L().shut:m<pr?L().short(fmt(pr-m)):L().buy+' ƒ'+fmt(pr)}</button></div>`}).join('')}
+function openShop(){play('cabinet',.7);renderShop();$('#shop').classList.add('on')}
+$('#bShop').onclick=openShop;$('#aShop').onclick=openShop;$('#shClose').onclick=()=>{$('#shop').classList.remove('on');if(studio.classList.contains('on')){fit();startLoop()}};
+$('#shItems').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const it=SHOP.find(x=>x[0]===b.dataset.k);if(money()<it[1])return;
+ st.spent=(st.spent||0)+it[1];st.bought=1;st.kinds=st.kinds||{};st.kinds[it[0]]=1;
+ if(it[0]==='ane')st.clk=Math.max(0,(st.clk||0)-45);else st.inv[it[0]]=(st.inv[it[0]]||0)+1;
+ if(it[0]==='lens')showZone=true;
+ save();register();renderProg();renderShop();renderClock();renderTools();updZoneBtn();if(cur>=0)placeZone();toast(L().bought(li(it[4])));if(Object.keys(st.kinds).length===4)award('shop')};
+
+/* badges */
+const BADGES=[['first',['Ca đầu tiên','First Cut'],['Hoàn tất ca làm đẹp đầu tiên.','Finish your first makeover.']],
+ ['cubist',['Bàn tay Lập thể','Cubist Hands'],['Picasso hài lòng 5 sao.','Give Picasso 5 stars.']],
+ ['brow',['Tôn trọng lông mày','Brow Respecter'],['Làm đẹp Frida mà không chạm lông mày.','Beautify Frida without touching the brow.']],
+ ['hush',['Không thấy gì cả','I Saw Nothing'],['Giúp Caravaggio trốn thoát.','Help Caravaggio escape.']],
+ ['noundo',['Không hoàn tác','No Take-backs'],['Đạt 5 sao mà không dùng Hoàn tác hay Làm lại.','Get 5 stars without Undo or Reset.']],
+ ['speed',['Nhanh hơn cả cọ','Faster Than a Brush'],['Đạt từ 4 sao trong dưới 15 giây.','Get 4+ stars in under 15 seconds.']],
+ ['streak',['Chuỗi kiệt tác','Masterpiece Streak'],['Đạt combo x5.','Reach a x5 combo.']],
+ ['shop',['Khách VIP tủ dụng cụ','Supply Cabinet VIP'],['Mua đủ 4 loại hàng trong một ca trực.','Buy all 4 items in one shift.']],
+ ['frugal',['Không tiêu một xu','Penny Pincher'],['Kết thúc ca trực mà không mua gì.','Finish a shift without buying anything.']],
+ ['marathon',['Trắng đêm','All-Nighter'],['Làm đẹp đủ mọi bệnh nhân của đêm trước 6 giờ sáng.','Beautify every patient of the night before 6 am.']],
+ ['sunflower',['Cứu bởi hoa hướng dương','Sunflower Rescue'],['Đạt kết được cứu bởi một bức tranh.','Reach the saved-by-a-painting ending.']],
+ ['owner',['Chủ bảo tàng','Museum Owner'],['Đạt kết mua luôn bảo tàng.','Reach the buy-the-museum ending.']],
+ ['lv4',['Trưởng khoa','Head of Department'],['Mở khóa Level 4.','Unlock Level 4.']],
+ ['boss',['Hạ gục Boss','Boss Slayer'],['Đạt từ 4 sao ở cả 3 ca Boss.','Get 4+ stars on all 3 Boss cases.']],
+ ['night3',['Cú đêm','Night Owl'],['Bước vào Đêm 3.','Reach Night 3.']],
+ ['night7',['Bác sĩ bất tử','Undying Doctor'],['Bước vào Đêm 7.','Reach Night 7.']],
+ ['debtfree',['Trả sạch nợ','Debt Free'],['Trả hết nợ cũ cùng tiền thuê trong một đêm.','Pay off old debt and rent in one night.']]];
+function award(id){if(st.badges.includes(id))return;play('badge',.6);st.badges.push(id);st.newB=st.newB||[];st.newB.push(id);save();toast(L().badgeNew(li(BADGES.find(b=>b[0]===id)[1])))}
+function badgesCase(c){award('first');const id=c.p.id;if(id==='13'&&c.s===5)award('cubist');if(id==='15'&&c.good)award('brow');if(id==='06'&&c.good)award('hush');
+ if(c.s===5&&!usedUndo)award('noundo');if(c.s>=4&&c.dur<15)award('speed');if((st.combo||0)>=5)award('streak');if([12,13,14].every(k=>(st.ops[D[k].id]||{}).s>=4))award('boss')}
+function badgesEnd(k,n){if(k==='rich')award('owner');if(k==='saved')award('sunflower');if(!st.bought)award('frugal');if(n===TOT()&&(st.clk||0)<480)award('marathon')}
+function renderBadges(){$('#wBadges').innerHTML=BADGES.map(b=>{const has=st.badges.includes(b[0]);return `<div class="bdg${has?'':' no'}"><i></i><div><b>${li(b[1])}</b>${li(b[2])}</div></div>`}).join('')}
+function newShift(){const b=st.badges,dn=st.docName;st={lang,night:1,owed:0,docName:dn,ops:{},badges:b,inv:{},spent:0,clk:0,combo:0,adv:500,lvl:0,bonus:0,box:{}};store={};cur=-1;tool=0;save();applyLang();row.scrollLeft=0}
+
+/* leaderboard */
+let db=null,usr=null,myId=null;
+try{if(window.claude&&claude.use){claude.use('db').then(d=>{db=d}).catch(()=>{});claude.use('user').then(async u=>{usr=u;if(u)myId=await u.id()}).catch(()=>{})}}catch(e){}
+async function submitScore(m,a,k){if(!db||!myId||st.cheat)return;try{const ref=db.doc('scores/'+myId);const sn=await ref.get();const old=sn.exists?sn.data():null;
+ const nn=st.settle&&st.settle.bank?NN()-1:NN(),sc=nn*1e7+Math.max(0,m);if(!old||!(old.s>=sc))await ref.set({u:myId,m,n:nn,s:sc,a:Math.round(a*10)/10,e:k,b:st.badges.length,t:Date.now()})}catch(e){}}
+async function loadLB(el,rankEl,m){if(rankEl)rankEl.textContent='';
+ if(!db){if(el)el.innerHTML=`<li class="none">${L().lbNone}</li>`;return}
+ if(el)el.innerHTML=`<li class="none">…</li>`;
+ try{const q=await db.collection('scores').orderBy('s','desc').limit(10).get();
+  const rows=q.docs.map(d=>{const x=d.data();return{uid:x.u||d.id,m:+x.m||0,a:+x.a||0,e:x.e,n:+x.n||1}});
+  if(el){const ps=usr?await usr.profiles(rows.map(r=>r.uid)):{};el.innerHTML='';
+   if(!rows.length)el.innerHTML=`<li class="none">${L().lbEmpty}</li>`;
+   rows.forEach(r=>{const itm=document.createElement('li');if(r.uid===myId)itm.className='me';const nm=document.createElement('span');nm.textContent=(ps[r.uid]&&ps[r.uid].name)||L().someone;
+    const ex=document.createElement('small');ex.textContent=`${L().lbNight(r.n)} · ★${r.a.toFixed(1)}`;const sc=document.createElement('b');sc.textContent='ƒ'+fmt(r.m);itm.append(nm,ex,sc);el.append(itm)})}
+  if(rankEl&&m!=null&&myId){const q2=await db.collection('scores').where('s','>',(st.settle&&st.settle.bank?NN()-1:NN())*1e7+Math.max(0,m)).get();rankEl.textContent=L().lbRank(q2.docs.length+1)}
+ }catch(e){if(el)el.innerHTML=`<li class="none">${L().lbNone}</li>`}}
+
+applyLang();
+if(Object.keys(st.ops).length||NN()>1)$('#intro').classList.remove('on');
+$('#bNN').onclick=()=>{if(st.settle&&st.settle.bank)newShift();else openDawn()};
+if(st.ended&&st.settle&&!$('#intro').classList.contains('on'))openDawn();
+}
+</script>
+</body>
+</html>
