@@ -33,6 +33,6 @@ Gõ `quainhan` trong trang, hoặc thêm `#cheat` vào cuối đường dẫn. L
 - **Code:** MIT License.
 - **Tranh biếm họa / Artwork:** © JIUHAN × Midjourney V9, giấy phép [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Được chia sẻ nếu ghi tên JIUHAN, không dùng thương mại. / Share with credit, non-commercial only.
 - **Âm thanh / Sounds:** phần tự tổng hợp theo MIT; phần lấy từ Mixkit theo [Mixkit Free License](https://mixkit.co/license/).
-- Tên và hình ảnh các danh họa được dùng với mục đích châm biếm, giáo dục. / Painters' names and likenesses are used for parody and education.
+- Tên và hình ảnh các danh họa được dùng để minh họa. / Painters' names and likenesses are used for illustration.
 
 Chi tiết xem file [LICENSE](LICENSE).
